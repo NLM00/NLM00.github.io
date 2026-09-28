@@ -1,65 +1,336 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth bg-[#171416] text-neutral-300">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ignacio Lucena | Technical & Systems Game Designer</title>
+  <meta name="theme-color" content="#171416">
+  <meta name="description" content="Ignacio Lucena — Technical and Systems Game Designer. Game systems, prototyping and tactile mechanics.">
+  <title>Ignacio Lucena — Technical &amp; Systems Game Designer</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-padding-top: 6rem; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    section[id], footer[id] { scroll-margin-top: 6rem; }
+    .bg-organic {
+      background-color: #171416;
+      background-image: radial-gradient(rgba(244, 225, 220, .055) .7px, transparent .7px);
+      background-size: 30px 30px;
+    }
+    h1.uppercase, h2.uppercase { text-transform: none; letter-spacing: -.04em; }
+    header .font-mono { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .01em; }
+    article, #recognition .grid > div, #games .grid > div { border-radius: 1.25rem; overflow: hidden; }
+    article span[class*="px-2.5"] { border-radius: 999px; }
+    button { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+    .brand-mark {
+      position: relative; width: 2.25rem; height: 2.25rem; flex: 0 0 auto;
+      border-radius: 48% 48% 46% 46%;
+      background: linear-gradient(145deg, #fa5144, #cb2829);
+      box-shadow: inset -4px -4px 0 rgba(70, 15, 20, .22);
+    }
+    .brand-mark::before, .brand-mark::after {
+      content: ""; position: absolute; top: -4px; width: 12px; height: 13px; background: #ef3d34;
+    }
+    .brand-mark::before { left: 1px; clip-path: polygon(0 100%, 18% 0, 100% 100%); transform: rotate(-10deg); }
+    .brand-mark::after { right: 1px; clip-path: polygon(0 100%, 82% 0, 100% 100%); transform: rotate(10deg); }
+    .brand-eye { position: absolute; top: 13px; width: 5px; height: 7px; border-radius: 60%; background: #fff1dc; }
+    .brand-eye-left { left: 8px; transform: rotate(-12deg); }
+    .brand-eye-right { right: 7px; top: 15px; width: 4px; height: 5px; transform: rotate(18deg); }
+    .brand-grin { position: absolute; left: 8px; top: 23px; width: 17px; height: 5px; border-bottom: 2px solid #fff1dc; border-radius: 0 0 80% 50%; transform: rotate(-4deg); }
+    .hero-slide { background-color: #2a2024; }
+    .slide-indicator { border-radius: 999px; }
+    .archive-cover {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate;
+      background: #211c1f;
+    }
+    .archive-cover-fallback {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 1.1rem; overflow: hidden; color: #f4ebe3;
+    }
+    .archive-cover-fallback::before, .archive-cover-fallback::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%;
+    }
+    .cover-label {
+      font: 10px/1.4 'Space Mono', monospace; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(244, 235, 227, .72);
+    }
+    .archive-cover-fallback strong {
+      max-width: 90%; font-size: clamp(1.6rem, 3vw, 2.7rem);
+      line-height: .95; letter-spacing: -.06em; text-transform: uppercase;
+    }
+    .cover-dokhma { background: radial-gradient(ellipse at 68% 40%, #572a30, #21191d 68%); }
+    .cover-dokhma::before {
+      width: 58%; aspect-ratio: 1; right: 8%; top: 7%;
+      border: 2px solid rgba(241, 59, 50, .7);
+      box-shadow: 0 0 0 14px rgba(241, 59, 50, .09), inset 0 0 50px rgba(241, 59, 50, .18);
+    }
+    .cover-dokhma::after { width: 42%; height: 80%; right: 15%; bottom: -44%; background: #a53231; filter: blur(18px); opacity: .6; }
+    .cover-m30 { background: linear-gradient(155deg, #27363c, #172126 64%, #383033); }
+    .cover-m30::before {
+      width: 130%; height: 46%; left: -12%; bottom: -4%;
+      background: repeating-radial-gradient(ellipse at 50% 100%, transparent 0 18px, rgba(177, 210, 207, .22) 19px 20px, transparent 21px 34px);
+    }
+    .cover-m30::after {
+      width: 65%; height: 54%; right: -8%; top: 0;
+      background: linear-gradient(135deg, transparent 38%, rgba(192, 157, 128, .58));
+      border-radius: 0; transform: skewY(-24deg);
+    }
+    .cover-experiment { background: radial-gradient(ellipse at 75% 26%, #563544, #27202a 58%, #1e1a21); }
+    .cover-experiment::before {
+      width: 65%; aspect-ratio: 1; right: -8%; top: 12%;
+      background: conic-gradient(from 30deg, #ea6652, #d29c55, #694d76, #ea6652);
+      clip-path: polygon(50% 0, 62% 31%, 100% 22%, 72% 50%, 96% 82%, 59% 68%, 40% 100%, 37% 64%, 0 56%, 33% 42%);
+      border-radius: 0;
+    }
+    .archive-cover > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+    .archive-cover.has-image .archive-cover-fallback { display: none; }
+    .archive-cover::after {
+      content: ""; position: absolute; z-index: 2; inset: 35% 0 0;
+      pointer-events: none; background: linear-gradient(transparent, rgba(15, 12, 14, .76));
+    }
+    .cursor-glow {
+      position: fixed; pointer-events: none; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(241, 59, 50, .08) 0%, transparent 65%);
+      transform: translate(-50%, -50%); z-index: 1;
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 8rem; }
+      section[id], footer[id] { scroll-margin-top: 8rem; }
+      .site-header-inner { min-height: 5rem; height: auto; padding-top: .75rem; padding-bottom: .75rem; gap: .75rem 1rem; flex-wrap: wrap; }
+      .site-nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: .5rem; }
+    }
+    @media (max-width: 520px) {
+      .site-nav { justify-content: flex-start; overflow-x: auto; padding-bottom: .25rem; }
+      .site-nav a { white-space: nowrap; }
+      .hero-feed { flex-wrap: wrap; }
+    }
+  </style>
 </head>
-<body class="bg-neutral-950 text-neutral-100 font-sans antialiased selection:bg-emerald-500 selection:text-black">
+<body class="bg-organic selection:bg-red-300 selection:text-black antialiased relative overflow-x-hidden min-h-screen text-neutral-300">
+  <div class="cursor-glow" aria-hidden="true"></div>
 
-  <!-- Nav -->
-  <nav class="max-w-4xl mx-auto px-6 py-8 flex justify-between items-center border-b border-neutral-800">
-    <span class="font-bold text-lg tracking-tight font-mono text-emerald-400">IL</span>
-    <div class="space-x-6 text-sm font-medium text-neutral-400">
-      <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
-      <a href="./assets/docs/CV_IgnacioLucena.pdf" target="_blank" class="text-neutral-100 hover:text-emerald-400 transition-colors">Resume (PDF)</a>
+  <header class="site-header w-full border-b border-[#40363a] bg-[#171416]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="site-header-inner max-w-[1440px] mx-auto px-4 lg:px-12 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3.5" aria-label="Ignacio Lucena, inicio">
+        <div class="brand-mark" aria-hidden="true"><span class="brand-eye brand-eye-left"></span><span class="brand-eye brand-eye-right"></span><span class="brand-grin"></span></div>
+        <div class="text-xs leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="text-[#f4ebe3] font-bold tracking-tight">IGNACIO LUCENA</span>
+            <span class="inline-flex h-2 w-2 rounded-full bg-red-500" aria-hidden="true"></span>
+          </div>
+          <span class="text-neutral-500 text-[10px] tracking-wider block mt-0.5">TECHNICAL &amp; SYSTEMS GAME DESIGN</span>
+        </div>
+      </a>
+      <nav class="site-nav flex items-center gap-6 sm:gap-10 font-mono text-xs tracking-wider uppercase text-neutral-400" aria-label="Main navigation">
+        <a href="#about" class="hover:text-red-400 transition-colors">01.About</a>
+        <a href="#projects" class="hover:text-red-400 transition-colors">02.Work</a>
+        <a href="#recognition" class="hover:text-red-400 transition-colors">03.Milestones</a>
+        <a href="#games" class="hover:text-red-400 transition-colors">04.Archive</a>
+        <a href="./assets/docs/CV_IgnacioLucena.pdf" target="_blank" rel="noopener noreferrer" class="cv-link border border-[#57464b] bg-[#2b2428] rounded-full px-4 py-2 text-[#f4ebe3] hover:bg-red-500 hover:text-black transition-colors font-bold">CV.PDF</a>
+      </nav>
     </div>
-  </nav>
-
-  <!-- Hero -->
-  <header class="max-w-4xl mx-auto px-6 py-20">
-    <p class="text-emerald-400 font-mono text-sm tracking-wider uppercase">Technical & Systems Game Designer</p>
-    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-3 text-white">Ignacio Lucena</h1>
-    <p class="text-lg text-neutral-400 mt-4 max-w-2xl leading-relaxed">
-      Designing rules, numerical balance curves, and rapid mechanics prototyping in Unity (C#). Bridging the gap between design theory and technical implementation.
-    </p>
   </header>
 
-  <!-- Projects Grid -->
-  <main id="projects" class="max-w-4xl mx-auto px-6 pb-24">
-    <h2 class="text-xl font-bold text-neutral-200 border-b border-neutral-800 pb-3 mb-8">Featured Case Studies</h2>
-    
-    <div class="grid gap-8 md:grid-cols-2">
-      <!-- M-30 Flooded -->
-      <article class="p-6 bg-neutral-900 rounded-xl border border-neutral-800 flex flex-col justify-between hover:border-neutral-700 transition-colors">
-        <div>
-          <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-800/40">Unity 6 · Physics Prototyping</span>
-          <h3 class="text-xl font-bold mt-4 text-white">M-30 Flooded</h3>
-          <p class="text-neutral-400 text-sm mt-2 leading-relaxed">
-            Urban navigation prototype featuring alternate-paddle kinematics, fluid drag simulation, and a GIS/photogrammetry pipeline to Unity colliders.
-          </p>
+  <main>
+    <section id="home" class="hero relative w-full border-b border-[#40363a] overflow-hidden min-h-[550px] lg:min-h-[620px] flex items-center">
+      <div class="absolute inset-0 z-0" aria-hidden="true">
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('./assets/img/hero_slide_01.jpg');"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/hero_slide_02.jpg');"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/hero_slide_03.jpg');"></div>
+        <div class="absolute inset-0 bg-[#171416]/78 backdrop-blur-[2px]"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#171416] via-transparent to-[#171416]/60"></div>
+      </div>
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-12 py-20 relative z-10 w-full">
+        <div class="max-w-4xl space-y-6">
+          <div class="font-mono text-xs text-red-400 flex items-center gap-2"><span>DESIGNING GAMES WITH A LITTLE ATTITUDE</span><span class="h-px bg-red-500/30 flex-grow max-w-[120px]"></span></div>
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold text-[#f4ebe3] tracking-tight leading-[1.05]">Designing game systems, numerical curves, and tactile mechanics.</h1>
+          <p class="text-neutral-300 text-lg sm:text-xl font-normal max-w-2xl leading-relaxed">I connect mathematical economy balancing with physical game feel in <span class="text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4">Unity 6 (C#)</span>.</p>
+          <div class="hero-feed pt-4 flex items-center gap-3 font-mono text-xs text-neutral-400" aria-label="Hero image controls">
+            <span class="text-neutral-500">FEATURED:</span>
+            <button type="button" data-slide="0" aria-label="Show DOKHMA image" aria-pressed="true" class="slide-indicator rounded-full border px-3 py-1 text-red-300 border-red-500 bg-red-500/20">01.DOKHMA</button>
+            <button type="button" data-slide="1" aria-label="Show M-30 Canoe image" aria-pressed="false" class="slide-indicator rounded-full border px-3 py-1 text-neutral-400 border-[#57464b] bg-[#2b2428]/70">02.M30_CANOE</button>
+            <button type="button" data-slide="2" aria-label="Show systems image" aria-pressed="false" class="slide-indicator rounded-full border px-3 py-1 text-neutral-400 border-[#57464b] bg-[#2b2428]/70">03.SYSTEMS</button>
+          </div>
         </div>
-        <a href="m30-canoe.html" class="inline-flex items-center text-sm font-semibold text-emerald-400 hover:underline mt-6">
-          Read Technical Breakdown &rarr;
-        </a>
-      </article>
+      </div>
+    </section>
 
-      <!-- DOKHMA -->
-      <article class="p-6 bg-neutral-900 rounded-xl border border-neutral-800 flex flex-col justify-between hover:border-neutral-700 transition-colors">
-        <div>
-          <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-800/40">Systems Design · Economy & Balance</span>
-          <h3 class="text-xl font-bold mt-4 text-white">DOKHMA</h3>
-          <p class="text-neutral-400 text-sm mt-2 leading-relaxed">
-            Asymmetric 4-archetype combat balance, dual-weapon loadout restrictions, and mathematical progression tuning over 12 escalating waves.
-          </p>
+    <section id="about" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-4 flex justify-center lg:justify-start">
+          <div class="relative w-64 sm:w-72 lg:w-full max-w-[320px] aspect-[4/5] border border-[#40363a] bg-[#2b2428] p-2 rounded-2xl group">
+            <div class="w-full h-full overflow-hidden bg-[#1c181b] border border-[#40363a] rounded-xl relative">
+              <img src="./assets/img/nacho_profile.jpg" alt="Ignacio Lucena" class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" loading="lazy">
+              <div class="absolute bottom-2 left-2 bg-[#171416]/90 border border-[#40363a] rounded-full px-3 py-1 font-mono text-[10px] text-neutral-400">IGNACIO_LUCENA // 2026</div>
+            </div>
+          </div>
         </div>
-        <a href="dokhma.html" class="inline-flex items-center text-sm font-semibold text-emerald-400 hover:underline mt-6">
-          Read Systems Breakdown &rarr;
-        </a>
-      </article>
-    </div>
+        <div class="lg:col-span-8 space-y-6">
+          <div class="font-mono text-xs text-red-400">ABOUT ME &amp; PHILOSOPHY</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">Bridging design rules and playable feel.</h2>
+          <div class="space-y-4 text-neutral-400 text-sm sm:text-base leading-relaxed">
+            <p>Graduado en Diseño y Desarrollo de Videojuegos por <strong class="text-[#f4ebe3]">UDIT</strong>. Mi trabajo se sitúa entre la concepción de reglas lógicas y su implementación en motor: valido cada decisión mediante prototipos rápidos en <strong class="text-[#f4ebe3]">Unity (C#)</strong>.</p>
+            <p>En mi TFG (<strong class="text-neutral-200">DOKHMA</strong>) lideré el balanceo de sistemas de combate asimétrico, diseñando economías de oleadas e iterando con telemetría. Actualmente desarrollo el prototipo de navegación física de <strong class="text-neutral-200">M-30 Flooded</strong>, explorando inercias de paleo alterno y la conversión de entornos reales en mallas de colisión jugables.</p>
+          </div>
+          <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm border-t border-[#40363a]">
+            <div><span class="text-neutral-500 block text-xs">Core focus</span><span class="text-[#f4ebe3] font-semibold">Systems &amp; Prototyping</span></div>
+            <div><span class="text-neutral-500 block text-xs">Engine</span><span class="text-[#f4ebe3] font-semibold">Unity 6 LTS (URP)</span></div>
+            <div><span class="text-neutral-500 block text-xs">Target roles</span><span class="text-red-400 font-semibold">Tech Design / QA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-16 border-t border-[#332b2f] relative z-10">
+      <div class="flex items-end justify-between gap-6 mb-12">
+        <div><span class="font-mono text-xs text-red-400 tracking-wider">SELECTED WORKS</span><h2 class="text-3xl font-extrabold text-[#f4ebe3] tracking-tight mt-1">Featured Case Studies</h2></div>
+        <span class="font-mono text-xs text-neutral-600">01 / 02</span>
+      </div>
+      <div class="space-y-10">
+        <article class="border border-[#40363a] bg-[#211c1f] hover:border-neutral-600 transition-colors">
+          <div class="border-b border-[#40363a] px-6 py-3 bg-[#1c181b] flex flex-wrap gap-2 justify-between items-center font-mono text-xs">
+            <span class="text-neutral-400">PROJECT_ID: M30_FLOODED</span><span class="text-red-400">STATUS: PROTOTYPE // ACTIVE</span>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-8 p-6 lg:p-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]"><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Unity 6 LTS</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Rigidbody Torques</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Blender GIS Pipeline</span></div>
+              <div><h3 class="text-3xl lg:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">M-30 Flooded</h3><p class="text-neutral-400 text-sm sm:text-base mt-4 leading-relaxed">Physics navigation prototype exploring urban kayak torque, alternating paddle input, hydrodynamic drag and a real-world GIS-to-collider workflow.</p></div>
+              <div class="pt-6 border-t border-[#40363a] flex flex-wrap items-center justify-between gap-4"><span class="font-mono text-xs text-neutral-500">ROLE: TECH &amp; GAMEPLAY DESIGNER</span><a href="m30-canoe.html" class="inline-flex items-center gap-3 rounded-full font-semibold text-sm text-black bg-red-400 px-5 py-2.5 hover:bg-red-300 transition-colors"><span>Open breakdown</span> &rarr;</a></div>
+            </div>
+            <div class="lg:col-span-6"><div class="aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl flex flex-col justify-between p-4 relative overflow-hidden"><div class="font-mono text-[10px] text-neutral-600 flex justify-between"><span>VIEWPORT // M30_FLOODED</span><span>PLAYTEST</span></div><div class="text-center font-mono text-xs text-neutral-500 my-auto">[ GAMEPLAY CAPTURE TO BE ADDED ]</div><div class="font-mono text-[10px] text-neutral-600 text-right">PHYSICS / NAVIGATION</div></div></div>
+          </div>
+        </article>
+
+        <article class="border border-[#40363a] bg-[#211c1f] hover:border-neutral-600 transition-colors">
+          <div class="border-b border-[#40363a] px-6 py-3 bg-[#1c181b] flex flex-wrap gap-2 justify-between items-center font-mono text-xs">
+            <span class="text-neutral-400">PROJECT_ID: DOKHMA</span><span class="text-red-400">STATUS: COMPLETED // TFG 2026</span>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-8 p-6 lg:p-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]"><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Systems Design</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Wave Balancing</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Roguelite Economy</span></div>
+              <div><h3 class="text-3xl lg:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">DOKHMA</h3><p class="text-neutral-400 text-sm sm:text-base mt-4 leading-relaxed">Systems architecture and economy balancing for a tactical 3D wave roguelite. Formulated mathematical curves for sacrificial altars, asymmetric 4-archetype tuning and strict dual-weapon loadouts across 12 escalating waves.</p></div>
+              <div class="pt-6 border-t border-[#40363a] flex flex-wrap items-center justify-between gap-4"><span class="font-mono text-xs text-neutral-500">ROLE: LEAD SYSTEMS DESIGNER</span><a href="dokhma.html" class="inline-flex items-center gap-3 rounded-full font-semibold text-sm text-black bg-red-400 px-5 py-2.5 hover:bg-red-300 transition-colors"><span>Open breakdown</span> &rarr;</a></div>
+            </div>
+            <div class="lg:col-span-6"><div class="aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl flex flex-col justify-between p-4 relative overflow-hidden"><div class="font-mono text-[10px] text-neutral-600 flex justify-between"><span>VIEWPORT // DOKHMA_SYSTEMS</span><span>TELEMETRY</span></div><div class="text-center font-mono text-xs text-neutral-500 my-auto">[ GAMEPLAY CAPTURE TO BE ADDED ]</div><div class="font-mono text-[10px] text-neutral-600 text-right">DATA CURVES / BALANCING</div></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="recognition" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-16 border-t border-[#332b2f] relative z-10">
+      <div class="mb-10"><span class="font-mono text-xs text-red-400 tracking-wider">RECORD ARCHIVE</span><h2 class="text-2xl font-bold text-[#f4ebe3] tracking-tight mt-1">Milestones &amp; Jams</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="border border-[#40363a] bg-[#211c1f] p-6 space-y-4">
+          <div class="flex justify-between gap-4 font-mono text-xs"><span class="text-red-400 uppercase font-bold">Academic evaluation</span><span class="text-neutral-500">UDIT · 2026</span></div>
+          <h3 class="text-xl font-bold text-[#f4ebe3]">Degree Final Project (TFG)</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Authored systems documentation, balance spreadsheets and weapon telemetry for DOKHMA. Managed internal playtest iterations across a 12-wave progression structure.</p>
+        </article>
+        <article class="border border-[#40363a] bg-[#211c1f] p-6 space-y-4">
+          <div class="flex justify-between gap-4 font-mono text-xs"><span class="text-red-400 uppercase font-bold">Game jam sprint</span><span class="text-neutral-500">48-hour sprint · 2025</span></div>
+          <h3 class="text-xl font-bold text-[#f4ebe3]">Mechanics Prototype Jam</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Designed player movement feedback, screen-shake curves and physical kinetic responses within a strict 48-hour development constraint.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="games" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-16 border-t border-[#332b2f] relative z-10">
+      <div class="mb-10"><span class="font-mono text-xs text-red-400 tracking-wider">BUILD REPOSITORY</span><h2 class="text-2xl font-bold text-[#f4ebe3] tracking-tight mt-1">Playable Archive</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
+          <figure class="archive-cover cover-dokhma" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Sacrifice · survive · ascend</span><strong>DOKHMA</strong></div><img src="./assets/img/covers/dokhma-cover.webp" alt="Portada de DOKHMA" loading="lazy"></figure>
+          <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>Unity 6 / PC</span><span class="text-red-400">Playable</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">DOKHMA</h3><p class="text-xs text-neutral-400 leading-relaxed">3D wave-survival roguelite with 4 asymmetric archetypes and sacrificial altar progression.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">LEAD SYSTEMS</span><a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Itch.io &rarr;</a></div></div>
+        </article>
+        <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
+          <figure class="archive-cover cover-m30" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Urban water · physical navigation</span><strong>M-30<br>Flooded</strong></div><img src="./assets/img/covers/m30-flooded-cover.webp" alt="Portada de M-30 Flooded" loading="lazy"></figure>
+          <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>Unity 6 / C#</span><span class="text-amber-400">Prototype</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">M-30 Flooded</h3><p class="text-xs text-neutral-400 leading-relaxed">Physics navigation prototype exploring urban kayak torque and hydrodynamic drag models.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">TECH DESIGN</span><a href="m30-canoe.html" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Devlog &rarr;</a></div></div>
+        </article>
+        <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
+          <figure class="archive-cover cover-experiment" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Kinetic response · rapid prototype</span><strong>Rapid<br>Experiment</strong></div><img src="./assets/img/covers/rapid-experiment-cover.webp" alt="Portada de Rapid Experiment" loading="lazy"></figure>
+          <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>WebGL</span><span class="text-neutral-400">Sprint</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">Rapid Experiment</h3><p class="text-xs text-neutral-400 leading-relaxed">Fast gameplay mechanic experiment testing player responsiveness and kinetic inertia curves.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">MECHANICS</span><a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Play &rarr;</a></div></div>
+        </article>
+      </div>
+    </section>
   </main>
 
+  <footer id="contact" class="w-full border-t border-[#40363a] bg-[#171416] py-16 relative z-10">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-7 space-y-4"><span class="font-mono text-xs text-red-400">COMMS CHANNELS</span><h2 class="text-2xl sm:text-3xl font-bold text-[#f4ebe3]">Open to Technical &amp; Systems Roles.</h2><p class="text-neutral-400 text-sm max-w-lg leading-relaxed">Available for Junior / Technical Game Designer and QA Tester positions. Reach out for design specs, balancing sheets or playable builds.</p><div class="pt-2"><a href="mailto:tu-correo@email.com" class="inline-block rounded-full border border-[#57464b] bg-[#2b2428] px-5 py-2.5 font-mono text-xs text-[#f4ebe3] hover:border-red-400 hover:text-red-400 transition-colors">tu-correo@email.com</a></div></div>
+      <div class="md:col-span-5 flex flex-col justify-between md:items-end font-mono text-xs space-y-4"><div class="flex flex-col gap-2 w-full md:w-auto"><a href="https://github.com/NLM00" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#40363a] bg-[#211c1f] px-4 py-2 hover:border-red-400 transition-colors flex justify-between items-center gap-6"><span class="text-neutral-400">GITHUB</span><span class="text-[#f4ebe3]">NLM00 &rarr;</span></a><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#40363a] bg-[#211c1f] px-4 py-2 hover:border-red-400 transition-colors flex justify-between items-center gap-6"><span class="text-neutral-400">LINKEDIN</span><span class="text-[#f4ebe3]">in/ignaciolucena &rarr;</span></a><a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#40363a] bg-[#211c1f] px-4 py-2 hover:border-red-400 transition-colors flex justify-between items-center gap-6"><span class="text-neutral-400">ITCH.IO</span><span class="text-[#f4ebe3]">profile &rarr;</span></a></div><div class="text-[11px] text-neutral-600">&copy; 2026 IGNACIO LUCENA // ALL RIGHTS RESERVED</div></div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-cover] img').forEach(image => {
+      const cover = image.closest('[data-cover]');
+      image.addEventListener('load', () => cover.classList.add('has-image'));
+      image.addEventListener('error', () => image.remove());
+      if (image.complete && image.naturalWidth > 0) cover.classList.add('has-image');
+    });
+
+    (() => {
+      const slides = [...document.querySelectorAll('.hero-slide')];
+      const buttons = [...document.querySelectorAll('.slide-indicator')];
+      const glow = document.querySelector('.cursor-glow');
+      if (!slides.length) return;
+
+      let currentSlide = 0;
+      let timer;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const hero = slides[0].closest('.hero');
+
+      function setSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const isActive = i === currentSlide;
+          slide.style.opacity = isActive ? '1' : '0';
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+        buttons.forEach((button, i) => {
+          const isActive = i === currentSlide;
+          button.setAttribute('aria-pressed', String(isActive));
+          button.classList.toggle('text-red-300', isActive);
+          button.classList.toggle('border-red-500', isActive);
+          button.classList.toggle('bg-red-500/20', isActive);
+          button.classList.toggle('text-neutral-400', !isActive);
+          button.classList.toggle('border-[#57464b]', !isActive);
+          button.classList.toggle('bg-[#2b2428]/70', !isActive);
+        });
+      }
+
+      function stopAutoplay() { window.clearInterval(timer); }
+      function startAutoplay() {
+        stopAutoplay();
+        if (!reducedMotion.matches && slides.length > 1) {
+          timer = window.setInterval(() => setSlide(currentSlide + 1), 6000);
+        }
+      }
+
+      buttons.forEach(button => button.addEventListener('click', () => {
+        setSlide(Number(button.dataset.slide));
+        startAutoplay();
+      }));
+      hero?.addEventListener('mouseenter', stopAutoplay);
+      hero?.addEventListener('mouseleave', startAutoplay);
+      hero?.addEventListener('focusin', stopAutoplay);
+      hero?.addEventListener('focusout', startAutoplay);
+      reducedMotion.addEventListener?.('change', startAutoplay);
+
+      if (glow && window.matchMedia('(pointer: fine)').matches && !reducedMotion.matches) {
+        window.addEventListener('pointermove', event => {
+          glow.style.left = `${event.clientX}px`;
+          glow.style.top = `${event.clientY}px`;
+        }, { passive: true });
+      }
+
+      setSlide(0);
+      startAutoplay();
+    })();
+  </script>
 </body>
 </html>
