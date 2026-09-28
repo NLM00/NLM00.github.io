@@ -87,6 +87,19 @@
       clip-path: polygon(50% 0, 62% 31%, 100% 22%, 72% 50%, 96% 82%, 59% 68%, 40% 100%, 37% 64%, 0 56%, 33% 42%);
       border-radius: 0;
     }
+    .project-shot > img { display: block; }
+    .project-shot figcaption {
+      position: absolute; z-index: 3; inset: .75rem .85rem auto;
+      display: flex; justify-content: space-between; gap: .5rem;
+      color: #f4ebe3; font: 10px/1.4 'Space Mono', monospace;
+      letter-spacing: .08em; text-shadow: 0 1px 8px rgba(0, 0, 0, .9);
+    }
+    .cover-placeholder-tag {
+      position: absolute; z-index: 3; right: .75rem; top: .75rem;
+      border: 1px solid rgba(244, 235, 227, .35); border-radius: 999px;
+      background: rgba(23, 20, 22, .78); padding: .3rem .6rem;
+      color: #f4ebe3; font: 9px 'Space Mono', monospace; letter-spacing: .1em;
+    }
     .archive-cover > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
     .archive-cover.has-image .archive-cover-fallback { display: none; }
     .archive-cover::after {
@@ -140,10 +153,10 @@
   <main>
     <section id="home" class="hero relative w-full border-b border-[#40363a] overflow-hidden min-h-[550px] lg:min-h-[620px] flex items-center">
       <div class="absolute inset-0 z-0" aria-hidden="true">
-        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('./assets/img/hero_slide_01.jpg');"></div>
-        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/hero_slide_02.jpg');"></div>
-        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/hero_slide_03.jpg');"></div>
-        <div class="absolute inset-0 bg-[#171416]/78 backdrop-blur-[2px]"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('./assets/img/covers/istockphoto-1744748227-612x612.jpg');"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/covers/2026317942752_1.jpg');"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/covers/istockphoto-1809658540-612x612.jpg');"></div>
+        <div class="absolute inset-0 bg-[#171416]/42"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#171416] via-transparent to-[#171416]/60"></div>
       </div>
       <div class="max-w-[1440px] mx-auto px-4 lg:px-12 py-20 relative z-10 w-full">
@@ -166,7 +179,7 @@
         <div class="lg:col-span-4 flex justify-center lg:justify-start">
           <div class="relative w-64 sm:w-72 lg:w-full max-w-[320px] aspect-[4/5] border border-[#40363a] bg-[#2b2428] p-2 rounded-2xl group">
             <div class="w-full h-full overflow-hidden bg-[#1c181b] border border-[#40363a] rounded-xl relative">
-              <img src="./assets/img/nacho_profile.jpg" alt="Ignacio Lucena" class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" loading="lazy">
+              <img src="./assets/img/covers/istockphoto-1744748227-612x612.jpg" alt="Imagen placeholder de un videojuego; no es la foto de Ignacio" class="w-full h-full object-cover" loading="lazy"><div class="absolute top-3 right-3 rounded-full bg-[#171416]/85 px-3 py-1 font-mono text-[10px] text-[#f4ebe3]">PLACEHOLDER ART</div>
               <div class="absolute bottom-2 left-2 bg-[#171416]/90 border border-[#40363a] rounded-full px-3 py-1 font-mono text-[10px] text-neutral-400">IGNACIO_LUCENA // 2026</div>
             </div>
           </div>
@@ -203,7 +216,7 @@
               <div><h3 class="text-3xl lg:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">M-30 Flooded</h3><p class="text-neutral-400 text-sm sm:text-base mt-4 leading-relaxed">Physics navigation prototype exploring urban kayak torque, alternating paddle input, hydrodynamic drag and a real-world GIS-to-collider workflow.</p></div>
               <div class="pt-6 border-t border-[#40363a] flex flex-wrap items-center justify-between gap-4"><span class="font-mono text-xs text-neutral-500">ROLE: TECH &amp; GAMEPLAY DESIGNER</span><a href="m30-canoe.html" class="inline-flex items-center gap-3 rounded-full font-semibold text-sm text-black bg-red-400 px-5 py-2.5 hover:bg-red-300 transition-colors"><span>Open breakdown</span> &rarr;</a></div>
             </div>
-            <div class="lg:col-span-6"><div class="aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl flex flex-col justify-between p-4 relative overflow-hidden"><div class="font-mono text-[10px] text-neutral-600 flex justify-between"><span>VIEWPORT // M30_FLOODED</span><span>PLAYTEST</span></div><div class="text-center font-mono text-xs text-neutral-500 my-auto">[ GAMEPLAY CAPTURE TO BE ADDED ]</div><div class="font-mono text-[10px] text-neutral-600 text-right">PHYSICS / NAVIGATION</div></div></div>
+            <div class="lg:col-span-6"><figure class="project-shot aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl relative overflow-hidden"><img src="./assets/img/covers/2026317942752_1.jpg" alt="Imagen placeholder de gameplay para M-30 Flooded" class="w-full h-full object-cover" loading="lazy"><figcaption><span>PLACEHOLDER IMAGE</span><span>M-30 FLOODED / PLAYTEST</span></figcaption></figure></div>
           </div>
         </article>
 
@@ -217,7 +230,7 @@
               <div><h3 class="text-3xl lg:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">DOKHMA</h3><p class="text-neutral-400 text-sm sm:text-base mt-4 leading-relaxed">Systems architecture and economy balancing for a tactical 3D wave roguelite. Formulated mathematical curves for sacrificial altars, asymmetric 4-archetype tuning and strict dual-weapon loadouts across 12 escalating waves.</p></div>
               <div class="pt-6 border-t border-[#40363a] flex flex-wrap items-center justify-between gap-4"><span class="font-mono text-xs text-neutral-500">ROLE: LEAD SYSTEMS DESIGNER</span><a href="dokhma.html" class="inline-flex items-center gap-3 rounded-full font-semibold text-sm text-black bg-red-400 px-5 py-2.5 hover:bg-red-300 transition-colors"><span>Open breakdown</span> &rarr;</a></div>
             </div>
-            <div class="lg:col-span-6"><div class="aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl flex flex-col justify-between p-4 relative overflow-hidden"><div class="font-mono text-[10px] text-neutral-600 flex justify-between"><span>VIEWPORT // DOKHMA_SYSTEMS</span><span>TELEMETRY</span></div><div class="text-center font-mono text-xs text-neutral-500 my-auto">[ GAMEPLAY CAPTURE TO BE ADDED ]</div><div class="font-mono text-[10px] text-neutral-600 text-right">DATA CURVES / BALANCING</div></div></div>
+            <div class="lg:col-span-6"><figure class="project-shot aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl relative overflow-hidden"><img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="Imagen placeholder de gameplay para DOKHMA" class="w-full h-full object-cover" loading="lazy"><figcaption><span>PLACEHOLDER IMAGE</span><span>DOKHMA / SYSTEMS</span></figcaption></figure></div>
           </div>
         </article>
       </div>
@@ -243,15 +256,15 @@
       <div class="mb-10"><span class="font-mono text-xs text-red-400 tracking-wider">BUILD REPOSITORY</span><h2 class="text-2xl font-bold text-[#f4ebe3] tracking-tight mt-1">Playable Archive</h2></div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
-          <figure class="archive-cover cover-dokhma" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Sacrifice · survive · ascend</span><strong>DOKHMA</strong></div><img src="./assets/img/covers/dokhma-cover.webp" alt="Portada de DOKHMA" loading="lazy"></figure>
+          <figure class="archive-cover cover-dokhma" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Sacrifice · survive · ascend</span><strong>DOKHMA</strong></div><img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="Imagen placeholder de portada para DOKHMA" loading="lazy"><span class="cover-placeholder-tag">PLACEHOLDER</span></figure>
           <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>Unity 6 / PC</span><span class="text-red-400">Playable</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">DOKHMA</h3><p class="text-xs text-neutral-400 leading-relaxed">3D wave-survival roguelite with 4 asymmetric archetypes and sacrificial altar progression.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">LEAD SYSTEMS</span><a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Itch.io &rarr;</a></div></div>
         </article>
         <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
-          <figure class="archive-cover cover-m30" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Urban water · physical navigation</span><strong>M-30<br>Flooded</strong></div><img src="./assets/img/covers/m30-flooded-cover.webp" alt="Portada de M-30 Flooded" loading="lazy"></figure>
+          <figure class="archive-cover cover-m30" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Urban water · physical navigation</span><strong>M-30<br>Flooded</strong></div><img src="./assets/img/covers/2026317942752_1.jpg" alt="Imagen placeholder de portada para M-30 Flooded" loading="lazy"><span class="cover-placeholder-tag">PLACEHOLDER</span></figure>
           <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>Unity 6 / C#</span><span class="text-amber-400">Prototype</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">M-30 Flooded</h3><p class="text-xs text-neutral-400 leading-relaxed">Physics navigation prototype exploring urban kayak torque and hydrodynamic drag models.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">TECH DESIGN</span><a href="m30-canoe.html" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Devlog &rarr;</a></div></div>
         </article>
         <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
-          <figure class="archive-cover cover-experiment" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Kinetic response · rapid prototype</span><strong>Rapid<br>Experiment</strong></div><img src="./assets/img/covers/rapid-experiment-cover.webp" alt="Portada de Rapid Experiment" loading="lazy"></figure>
+          <figure class="archive-cover cover-experiment" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Kinetic response · rapid prototype</span><strong>Rapid<br>Experiment</strong></div><img src="./assets/img/covers/istockphoto-1744748227-612x612.jpg" alt="Imagen placeholder de portada para Rapid Experiment" loading="lazy"><span class="cover-placeholder-tag">PLACEHOLDER</span></figure>
           <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>WebGL</span><span class="text-neutral-400">Sprint</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">Rapid Experiment</h3><p class="text-xs text-neutral-400 leading-relaxed">Fast gameplay mechanic experiment testing player responsiveness and kinetic inertia curves.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">MECHANICS</span><a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Play &rarr;</a></div></div>
         </article>
       </div>
