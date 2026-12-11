@@ -13,3 +13,8 @@ Other expected resources:
 - `docs/CV_IgnacioLucena.pdf`: downloadable CV.
 - `img/nacho_profile.jpg`: profile photo.
 - `video/`: gameplay captures for project case studies.
+
+Project detail pages:
+
+- `../m30-canoe.html`: M-30 Flooded case study.
+- `../dokhma.html`: DOKHMA systems design case study.

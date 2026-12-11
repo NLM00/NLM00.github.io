@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#171416">
   <meta name="description" content="Ignacio Lucena — Technical and Systems Game Designer. Game systems, prototyping and tactile mechanics.">
   <title>Ignacio Lucena — Technical &amp; Systems Game Designer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preload" as="image" href="./assets/img/covers/istockphoto-1744748227-612x612.jpg" fetchpriority="high">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +28,15 @@
     header .font-mono { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .01em; }
     article, #recognition .grid > div, #games .grid > div { border-radius: 1.25rem; overflow: hidden; }
     article span[class*="px-2.5"] { border-radius: 999px; }
-    button { transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    button { transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #ff7668; outline-offset: 4px; }
+    .site-nav a, .cv-link, footer a, article a, .slide-indicator, .back-to-top {
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .site-nav a:hover, footer a:hover, article a:hover { transform: translateY(-2px); }
+    .cv-link:hover, .slide-indicator:hover, .back-to-top:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(241, 59, 50, .16); }
+    .slide-indicator:active, .back-to-top:active { transform: translateY(0) scale(.96); }
     .brand-mark {
       position: relative; width: 2.25rem; height: 2.25rem; flex: 0 0 auto;
       border-radius: 48% 48% 46% 46%;
@@ -43,6 +53,37 @@
     .brand-eye-right { right: 7px; top: 15px; width: 4px; height: 5px; transform: rotate(18deg); }
     .brand-grin { position: absolute; left: 8px; top: 23px; width: 17px; height: 5px; border-bottom: 2px solid #fff1dc; border-radius: 0 0 80% 50%; transform: rotate(-4deg); }
     .hero-slide { background-color: #2a2024; }
+    .hero-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hero-copy > * { animation: hero-enter .75s both; }
+    .hero-copy > *:nth-child(2) { animation-delay: .1s; }
+    .hero-copy > *:nth-child(3) { animation-delay: .2s; }
+    .hero-copy > *:nth-child(4) { animation-delay: .3s; }
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .media-loading { background-color: #282124; }
+    .media-loading::before {
+      content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+      background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.075) 45%, transparent 65%);
+      background-size: 220% 100%; animation: skeleton-shimmer 1.5s linear infinite;
+    }
+    .media-loading img { opacity: 0; }
+    .media-ready img { opacity: 1; transition: opacity .35s ease; }
+    .media-error::before { display: none; }
+    @keyframes skeleton-shimmer { to { background-position: -220% 0; } }
+    .reveal-ready [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: page-out .18s ease both; }
+    ::view-transition-new(root) { animation: page-in .32s ease both; }
+    @keyframes page-out { to { opacity: 0; transform: translateY(-5px); } }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .back-to-top {
+      position: fixed; z-index: 60; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+      display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 999px;
+      border: 1px solid #57464b; background: rgba(43, 36, 40, .92); color: #f4ebe3;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(10px);
+    }
+    .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #f13b32; color: #171416; }
     .slide-indicator { border-radius: 999px; }
     .archive-cover {
       position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate;
@@ -122,6 +163,13 @@
       .site-nav { justify-content: flex-start; overflow-x: auto; padding-bottom: .25rem; }
       .site-nav a { white-space: nowrap; }
       .hero-feed { flex-wrap: wrap; }
+      .hero { min-height: 520px; }
+      .hero h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
+      .back-to-top { right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal-ready [data-reveal] { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -153,14 +201,14 @@
   <main>
     <section id="home" class="hero relative w-full border-b border-[#40363a] overflow-hidden min-h-[550px] lg:min-h-[620px] flex items-center">
       <div class="absolute inset-0 z-0" aria-hidden="true">
-        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('./assets/img/covers/istockphoto-1744748227-612x612.jpg');"></div>
-        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/covers/2026317942752_1.jpg');"></div>
-        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('./assets/img/covers/istockphoto-1809658540-612x612.jpg');"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100"><img src="./assets/img/covers/istockphoto-1744748227-612x612.jpg" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"><img src="./assets/img/covers/2026317942752_1.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"><img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="absolute inset-0 bg-[#171416]/42"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#171416] via-transparent to-[#171416]/60"></div>
       </div>
       <div class="max-w-[1440px] mx-auto px-4 lg:px-12 py-20 relative z-10 w-full">
-        <div class="max-w-4xl space-y-6">
+        <div class="hero-copy max-w-4xl space-y-6">
           <div class="font-mono text-xs text-red-400 flex items-center gap-2"><span>DESIGNING GAMES WITH A LITTLE ATTITUDE</span><span class="h-px bg-red-500/30 flex-grow max-w-[120px]"></span></div>
           <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold text-[#f4ebe3] tracking-tight leading-[1.05]">Designing game systems, numerical curves, and tactile mechanics.</h1>
           <p class="text-neutral-300 text-lg sm:text-xl font-normal max-w-2xl leading-relaxed">I connect mathematical economy balancing with physical game feel in <span class="text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4">Unity 6 (C#)</span>.</p>
@@ -278,7 +326,47 @@
     </div>
   </footer>
 
+  <button class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="m5 14 7-7 7 7M12 7v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
   <script>
+    document.querySelectorAll('img').forEach(image => {
+      const frame = image.closest('.hero-slide, .archive-cover, .project-shot, .relative');
+      if (!frame) return;
+      frame.classList.add('media-loading');
+      const finish = loaded => {
+        frame.classList.remove('media-loading');
+        frame.classList.add(loaded ? 'media-ready' : 'media-error');
+      };
+      image.addEventListener('load', () => finish(true), { once: true });
+      image.addEventListener('error', () => finish(false), { once: true });
+      if (image.complete) finish(image.naturalWidth > 0);
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealTargets = document.querySelectorAll('main > section:not(.hero), footer, .hero-copy');
+      revealTargets.forEach(target => target.setAttribute('data-reveal', ''));
+      document.body.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealTargets.forEach(target => revealObserver.observe(target));
+    }
+
+    const backToTop = document.querySelector('.back-to-top');
+    const updateBackToTop = () => backToTop?.classList.toggle('is-visible', window.scrollY > 480);
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTop?.addEventListener('click', () => {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.scrollTo({ top: 0, behavior });
+    });
+
     document.querySelectorAll('[data-cover] img').forEach(image => {
       const cover = image.closest('[data-cover]');
       image.addEventListener('load', () => cover.classList.add('has-image'));
