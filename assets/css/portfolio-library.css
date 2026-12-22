@@ -1,0 +1,47 @@
+.library-section { max-width: 1440px; margin: auto; padding: 4rem 1rem; border-top: 1px solid #332b2f; color: #f4ebe3; }
+@media (min-width: 1024px) { .library-section { padding-inline: 3rem; } }
+.section-label, .library-section .eyebrow {
+  display: block;
+  margin: 0;
+  color: #fa5144;
+  font: 700 .75rem/1.5 'Space Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.library-section p.eyebrow { color: #fa5144; }
+.section-label.hero-label { display: flex; }
+.library-section h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; margin: .4rem 0; }
+.library-section h3 { font-size: 1.25rem; font-weight: 700; }
+.library-section p { color: #bdb1b4; line-height: 1.6; }
+.library-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.library-card { border: 1px solid #40363a; background: #211c1f; border-radius: 1.1rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+.library-meta { display: flex; flex-wrap: wrap; gap: .5rem; color: #c9b9bd; font: .75rem 'Space Mono', monospace; }
+.library-meta span, .library-filters button { border: 1px solid #57464b; border-radius: 999px; padding: .35rem .7rem; }
+.library-link, .library-filters button { color: #f4ebe3; border: 1px solid #57464b; border-radius: 999px; padding: .55rem .85rem; width: fit-content; font-size: .85rem; cursor: pointer; }
+.library-link:hover, .library-filters button:hover, .library-filters button[aria-pressed="true"] { border-color: #fa5144; background: #fa5144; color: #171416; }
+.library-gallery { display: flex; gap: .5rem; overflow-x: auto; }
+.library-gallery button { cursor: zoom-in; flex: 0 0 100%; }
+.library-gallery img, .library-cover { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: .65rem; }
+#games .library-card { padding: .75rem; }
+#games .library-cover, #games .archive-placeholder {
+  width: 100%; aspect-ratio: 4/3; border-radius: .7rem;
+}
+#games .library-card > :not(.library-cover, .archive-placeholder) { margin-inline: .5rem; }
+#playable-archive-madrid-hambre-y-fe .library-cover { object-position: center 25%; }
+#playable-archive-5-minutos-en-madrid .library-cover { object-position: center top; }
+.library-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.library-card[hidden] { display: none; }
+.library-section :focus-visible, .library-dialog :focus-visible { outline: 2px solid #fa685c; outline-offset: 3px; }
+.library-dialog { margin: auto; padding: 1.25rem; background: #211c1f; color: #f4ebe3; border: 1px solid #57464b; border-radius: 1rem; max-width: min(90vw, 850px); }
+.library-dialog::backdrop { background: #100d10d9; }
+.library-dialog img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+.library-dialog-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .75rem; }
+.library-dialog button:disabled { opacity: .4; cursor: default; }
+#recognition, #games, #documentation, [id^="playable-archive-"] { scroll-margin-top: 7rem; }
+.archive-placeholder {
+  display: grid; place-items: center; aspect-ratio: 16/9;
+  border: 1px dashed #57464b; border-radius: .65rem;
+  background: #1c181b; color: #bdb1b4;
+  font: .75rem 'Space Mono', monospace;
+}
+.archive-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }

@@ -1,0 +1,38 @@
+.portfolio-footer {
+  border-top: 1px solid #40363a;
+  background: #171416;
+  color: #f4ebe3;
+  padding: 3rem 1rem 2rem;
+}
+.portfolio-footer__inner { max-width: 1440px; margin: auto; }
+.portfolio-footer__closing { font-size: clamp(1.2rem, 2.4vw, 1.8rem); font-weight: 700; line-height: 1.3; max-width: 48rem; }
+.portfolio-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.5rem; }
+.portfolio-footer__mail {
+  display: inline-flex; align-items: center; max-width: 100%;
+  border: 1px solid #57464b; border-radius: 999px; background: #211c1f;
+}
+.portfolio-footer__mail .portfolio-footer__link {
+  border: 0; background: transparent; padding-right: .55rem;
+  overflow-wrap: anywhere;
+}
+.portfolio-footer__mail .portfolio-footer__copy {
+  border: 0; border-left: 1px solid #57464b; border-radius: 0 999px 999px 0;
+  min-width: 44px; padding: .5rem;
+}
+.portfolio-footer__link, .portfolio-footer__copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-width: 44px; min-height: 44px; padding: .6rem .9rem;
+  border: 1px solid #57464b; border-radius: 999px;
+  color: #f4ebe3; background: #211c1f;
+  font: 600 .85rem/1.3 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.portfolio-footer__copy { padding: .5rem; color: #c9b9bd; background: transparent; }
+.portfolio-footer__link:hover, .portfolio-footer__copy:hover { border-color: #fa685c; background: #352b30; }
+.portfolio-footer__link:focus-visible, .portfolio-footer__copy:focus-visible { outline: 2px solid #fa685c; outline-offset: 3px; }
+.portfolio-footer__icon { width: 20px; height: 20px; flex: none; color: inherit; }
+.portfolio-footer__status { min-height: 1.5rem; color: #f4ebe3; font-size: .85rem; margin-top: .5rem; }
+.portfolio-footer__copyright { color: #bdb1b4; font-size: .8rem; margin-top: 1.5rem; }
+@media (min-width: 1024px) { .portfolio-footer { padding-inline: 3rem; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-footer__link, .portfolio-footer__copy { transition: none; } }
