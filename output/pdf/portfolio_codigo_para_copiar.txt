@@ -1,0 +1,1369 @@
+===== index.html =====\n<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#171416] text-neutral-300">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171416">
+  <meta name="description" content="Ignacio Lucena — Technical and Systems Game Designer. Game systems, prototyping and tactile mechanics.">
+  <title>Ignacio Lucena — Technical &amp; Systems Game Designer</title>
+  <link rel="icon" type="image/png" href="./assets/img/devilnax-logo-crop.png">
+<style id="language-styles">
+.language-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  width: 5.25rem;
+  height: 2.6rem;
+  padding: 3px;
+  border: 1px solid #57464b;
+  border-radius: 999px;
+  background: #352b30;
+  box-shadow: inset 0 2px 5px #0005;
+  cursor: pointer;
+  isolation: isolate;
+  transition: background-color .25s, border-color .2s;
+}
+.language-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4ebe3;
+  box-shadow: 0 2px 6px #0006;
+  transition: transform .25s ease;
+}
+.language-toggle[data-language="es"] { background: #a9332b; border-color: #fa5144; }
+.language-toggle[data-language="es"]::before { transform: translateX(2.7rem); }
+.language-toggle .flag-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.language-toggle .flag-icon {
+  display: block;
+  width: 1.45rem;
+  height: .95rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #0003;
+}
+.language-toggle:hover, .language-toggle:focus-visible {
+  border-color: #fa5144;
+  outline: 2px solid #fa514466;
+  outline-offset: 3px;
+}
+.language-header-actions { display: flex; align-items: center; gap: .75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .language-toggle, .language-toggle::before { transition: none; }
+}
+
+</style>
+  <link rel="preload" as="image" href="./assets/img/covers/istockphoto-1744748227-612x612.jpg" fetchpriority="high">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-padding-top: 6rem; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    section[id], footer[id] { scroll-margin-top: 6rem; }
+    .bg-organic {
+      background-color: #171416;
+      background-image: radial-gradient(rgba(244, 225, 220, .055) .7px, transparent .7px);
+      background-size: 30px 30px;
+    }
+    h1.uppercase, h2.uppercase { text-transform: none; letter-spacing: -.04em; }
+    header .font-mono { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: .01em; }
+    article, #recognition .grid > div, #games .grid > div { border-radius: 1.25rem; overflow: hidden; }
+    article span[class*="px-2.5"] { border-radius: 999px; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    button { transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #ff7668; outline-offset: 4px; }
+    .site-nav a, .cv-link, footer a, article a, .slide-indicator, .back-to-top {
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .site-nav a:hover, footer a:hover, article a:hover { transform: translateY(-2px); }
+    .cv-link:hover, .slide-indicator:hover, .back-to-top:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(241, 59, 50, .16); }
+    .slide-indicator:active, .back-to-top:active { transform: translateY(0) scale(.96); }
+    .brand-mark { display: block; width: 5.5rem; height: 5.5rem; flex: 0 0 auto; object-fit: contain; }
+    .hero-slide { background-color: #2a2024; }
+    .hero-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hero-copy > * { animation: hero-enter .75s both; }
+    .hero-copy > *:nth-child(2) { animation-delay: .1s; }
+    .hero-copy > *:nth-child(3) { animation-delay: .2s; }
+    .hero-copy > *:nth-child(4) { animation-delay: .3s; }
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .media-loading { background-color: #282124; }
+    .media-loading::before {
+      content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+      background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,.075) 45%, transparent 65%);
+      background-size: 220% 100%; animation: skeleton-shimmer 1.5s linear infinite;
+    }
+    .media-loading img { opacity: 0; }
+    .media-ready img { opacity: 1; transition: opacity .35s ease; }
+    .media-error::before { display: none; }
+    @keyframes skeleton-shimmer { to { background-position: -220% 0; } }
+    .reveal-ready [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: page-out .18s ease both; }
+    ::view-transition-new(root) { animation: page-in .32s ease both; }
+    @keyframes page-out { to { opacity: 0; transform: translateY(-5px); } }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .back-to-top {
+      position: fixed; z-index: 60; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+      display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 999px;
+      border: 1px solid #57464b; background: rgba(43, 36, 40, .92); color: #f4ebe3;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(10px);
+    }
+    .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #f13b32; color: #171416; }
+    .slide-indicator { border-radius: 999px; }
+    .archive-cover {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate;
+      background: #211c1f;
+    }
+    .archive-cover-fallback {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 1.1rem; overflow: hidden; color: #f4ebe3;
+    }
+    .archive-cover-fallback::before, .archive-cover-fallback::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%;
+    }
+    .cover-label {
+      font: 10px/1.4 'Space Mono', monospace; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(244, 235, 227, .72);
+    }
+    .archive-cover-fallback strong {
+      max-width: 90%; font-size: clamp(1.6rem, 3vw, 2.7rem);
+      line-height: .95; letter-spacing: -.06em; text-transform: uppercase;
+    }
+    .cover-dokhma { background: radial-gradient(ellipse at 68% 40%, #572a30, #21191d 68%); }
+    .cover-dokhma::before {
+      width: 58%; aspect-ratio: 1; right: 8%; top: 7%;
+      border: 2px solid rgba(241, 59, 50, .7);
+      box-shadow: 0 0 0 14px rgba(241, 59, 50, .09), inset 0 0 50px rgba(241, 59, 50, .18);
+    }
+    .cover-dokhma::after { width: 42%; height: 80%; right: 15%; bottom: -44%; background: #a53231; filter: blur(18px); opacity: .6; }
+    .cover-m30 { background: linear-gradient(155deg, #27363c, #172126 64%, #383033); }
+    .cover-m30::before {
+      width: 130%; height: 46%; left: -12%; bottom: -4%;
+      background: repeating-radial-gradient(ellipse at 50% 100%, transparent 0 18px, rgba(177, 210, 207, .22) 19px 20px, transparent 21px 34px);
+    }
+    .cover-m30::after {
+      width: 65%; height: 54%; right: -8%; top: 0;
+      background: linear-gradient(135deg, transparent 38%, rgba(192, 157, 128, .58));
+      border-radius: 0; transform: skewY(-24deg);
+    }
+    .cover-experiment { background: radial-gradient(ellipse at 75% 26%, #563544, #27202a 58%, #1e1a21); }
+    .cover-experiment::before {
+      width: 65%; aspect-ratio: 1; right: -8%; top: 12%;
+      background: conic-gradient(from 30deg, #ea6652, #d29c55, #694d76, #ea6652);
+      clip-path: polygon(50% 0, 62% 31%, 100% 22%, 72% 50%, 96% 82%, 59% 68%, 40% 100%, 37% 64%, 0 56%, 33% 42%);
+      border-radius: 0;
+    }
+    .project-shot > img { display: block; }
+    .project-shot figcaption {
+      position: absolute; z-index: 3; inset: .75rem .85rem auto;
+      display: flex; justify-content: space-between; gap: .5rem;
+      color: #f4ebe3; font: 10px/1.4 'Space Mono', monospace;
+      letter-spacing: .08em; text-shadow: 0 1px 8px rgba(0, 0, 0, .9);
+    }
+    .cover-placeholder-tag {
+      position: absolute; z-index: 3; right: .75rem; top: .75rem;
+      border: 1px solid rgba(244, 235, 227, .35); border-radius: 999px;
+      background: rgba(23, 20, 22, .78); padding: .3rem .6rem;
+      color: #f4ebe3; font: 9px 'Space Mono', monospace; letter-spacing: .1em;
+    }
+    .archive-cover > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+    .archive-cover.has-image .archive-cover-fallback { display: none; }
+    .archive-cover::after {
+      content: ""; position: absolute; z-index: 2; inset: 35% 0 0;
+      pointer-events: none; background: linear-gradient(transparent, rgba(15, 12, 14, .76));
+    }
+    .cursor-glow {
+      position: fixed; pointer-events: none; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(241, 59, 50, .08) 0%, transparent 65%);
+      transform: translate(-50%, -50%); z-index: 1;
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 8rem; }
+      section[id], footer[id] { scroll-margin-top: 8rem; }
+      .site-header-inner { min-height: 6rem; height: auto; padding-top: .75rem; padding-bottom: .75rem; gap: .75rem 1rem; flex-wrap: wrap; }
+      .site-nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: .5rem; }
+    }
+    @media (max-width: 520px) {
+      .site-nav { justify-content: flex-start; overflow-x: auto; padding-bottom: .25rem; }
+      .site-nav a { white-space: nowrap; }
+      .hero-feed { flex-wrap: wrap; }
+      .hero { min-height: 520px; }
+      .hero h1 { font-size: clamp(2.25rem, 11vw, 3.5rem); }
+      .back-to-top { right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal-ready [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-organic selection:bg-red-300 selection:text-black antialiased relative overflow-x-hidden min-h-screen text-neutral-300">
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header w-full border-b border-[#40363a] bg-[#171416]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="site-header-inner max-w-[1440px] mx-auto px-4 lg:px-12 h-24 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3.5" aria-label="Ignacio Lucena, inicio">
+        <img class="brand-mark" src="./assets/img/devilnax-logo-crop.png" alt="" width="88" height="88">
+        <div class="text-xs leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="text-[#f4ebe3] font-bold tracking-tight">IGNACIO LUCENA</span>
+            <span class="inline-flex h-2 w-2 rounded-full bg-red-500" aria-hidden="true"></span>
+          </div>
+          <span class="text-neutral-500 text-[10px] tracking-wider block mt-0.5">TECHNICAL &amp; SYSTEMS GAME DESIGN</span>
+        </div>
+      </a>
+      <nav class="site-nav flex items-center gap-6 sm:gap-10 font-mono text-xs tracking-wider uppercase text-neutral-400" aria-label="Main navigation">
+        <a href="#about" class="hover:text-red-400 transition-colors">01.About</a>
+        <a href="#projects" class="hover:text-red-400 transition-colors">02.Work</a>
+        <a href="#recognition" class="hover:text-red-400 transition-colors">03.Milestones</a>
+        <a href="#games" class="hover:text-red-400 transition-colors">04.Archive</a>
+        <a href="./assets/docs/CV_IgnacioLucena.pdf" target="_blank" rel="noopener noreferrer" class="cv-link border border-[#57464b] bg-[#2b2428] rounded-full px-4 py-2 text-[#f4ebe3] hover:bg-red-500 hover:text-black transition-colors font-bold">CV.PDF</a>
+        <button type="button" class="language-toggle" data-language-toggle data-language="en" aria-label="Switch to Spanish">
+          <span class="flag-option flag-en" aria-hidden="true"><svg class="flag-icon" viewBox="0 0 30 18"><path fill="#24447b" d="M0 0h30v18H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cf2938" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="7" d="M15 0v18M0 9h30"/><path stroke="#cf2938" stroke-width="4" d="M15 0v18M0 9h30"/></svg></span>
+          <span class="flag-option flag-es" aria-hidden="true"><svg class="flag-icon" viewBox="0 0 30 18"><path fill="#aa151b" d="M0 0h30v18H0z"/><path fill="#f1bf00" d="M0 4.5h30v9H0z"/><path fill="#aa151b" d="M8 7h3v3l-1.5 1L8 10z"/></svg></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero relative w-full border-b border-[#40363a] overflow-hidden min-h-[550px] lg:min-h-[620px] flex items-center">
+      <div class="absolute inset-0 z-0" aria-hidden="true">
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100"><img src="./assets/img/covers/istockphoto-1744748227-612x612.jpg" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"><img src="./assets/img/covers/2026317942752_1.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"><img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="absolute inset-0 bg-[#171416]/42"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#171416] via-transparent to-[#171416]/60"></div>
+      </div>
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-12 py-20 relative z-10 w-full">
+        <div class="hero-copy max-w-4xl space-y-6">
+          <div class="font-mono text-xs text-red-400 flex items-center gap-2"><span>DESIGNING GAMES WITH A LITTLE ATTITUDE</span><span class="h-px bg-red-500/30 flex-grow max-w-[120px]"></span></div>
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold text-[#f4ebe3] tracking-tight leading-[1.05]">Designing game systems, numerical curves, and tactile mechanics.</h1>
+          <p class="text-neutral-300 text-lg sm:text-xl font-normal max-w-2xl leading-relaxed">I connect mathematical economy balancing with physical game feel in <span class="text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4">Unity 6 (C#)</span>.</p>
+          <div class="hero-feed pt-4 flex items-center gap-3 font-mono text-xs text-neutral-400" aria-label="Hero image controls">
+            <span class="text-neutral-500">FEATURED:</span>
+            <button type="button" data-slide="0" aria-label="Show DOKHMA image" aria-pressed="true" class="slide-indicator rounded-full border px-3 py-1 text-red-300 border-red-500 bg-red-500/20">01.DOKHMA</button>
+            <button type="button" data-slide="1" aria-label="Show M-30 Canoe image" aria-pressed="false" class="slide-indicator rounded-full border px-3 py-1 text-neutral-400 border-[#57464b] bg-[#2b2428]/70">02.M30_CANOE</button>
+            <button type="button" data-slide="2" aria-label="Show systems image" aria-pressed="false" class="slide-indicator rounded-full border px-3 py-1 text-neutral-400 border-[#57464b] bg-[#2b2428]/70">03.SYSTEMS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-4 flex justify-center lg:justify-start">
+          <div class="relative w-64 sm:w-72 lg:w-full max-w-[320px] aspect-[4/5] border border-[#40363a] bg-[#2b2428] p-2 rounded-2xl group">
+            <div class="w-full h-full overflow-hidden bg-[#1c181b] border border-[#40363a] rounded-xl relative">
+              <img src="./assets/img/covers/istockphoto-1744748227-612x612.jpg" alt="Imagen placeholder de un videojuego; no es la foto de Ignacio" class="w-full h-full object-cover" loading="lazy"><div class="absolute top-3 right-3 rounded-full bg-[#171416]/85 px-3 py-1 font-mono text-[10px] text-[#f4ebe3]">PLACEHOLDER ART</div>
+              <div class="absolute bottom-2 left-2 bg-[#171416]/90 border border-[#40363a] rounded-full px-3 py-1 font-mono text-[10px] text-neutral-400">IGNACIO_LUCENA // 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-8 space-y-6">
+          <div class="font-mono text-xs text-red-400">ABOUT ME &amp; PHILOSOPHY</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">Bridging design rules and playable feel.</h2>
+          <div class="space-y-4 text-neutral-400 text-sm sm:text-base leading-relaxed">
+            <p>Graduado en Diseño y Desarrollo de Videojuegos por <strong class="text-[#f4ebe3]">UDIT</strong>. Mi trabajo se sitúa entre la concepción de reglas lógicas y su implementación en motor: valido cada decisión mediante prototipos rápidos en <strong class="text-[#f4ebe3]">Unity (C#)</strong>.</p>
+            <p>En mi TFG (<strong class="text-neutral-200">DOKHMA</strong>) lideré el balanceo de sistemas de combate asimétrico, diseñando economías de oleadas e iterando con telemetría. Actualmente desarrollo el prototipo de navegación física de <strong class="text-neutral-200">M-30 Flooded</strong>, explorando inercias de paleo alterno y la conversión de entornos reales en mallas de colisión jugables.</p>
+          </div>
+          <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm border-t border-[#40363a]">
+            <div><span class="text-neutral-500 block text-xs">Core focus</span><span class="text-[#f4ebe3] font-semibold">Systems &amp; Prototyping</span></div>
+            <div><span class="text-neutral-500 block text-xs">Engine</span><span class="text-[#f4ebe3] font-semibold">Unity 6 LTS (URP)</span></div>
+            <div><span class="text-neutral-500 block text-xs">Target roles</span><span class="text-red-400 font-semibold">Tech Design / QA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-16 border-t border-[#332b2f] relative z-10">
+      <div class="flex items-end justify-between gap-6 mb-12">
+        <div><span class="font-mono text-xs text-red-400 tracking-wider">SELECTED WORKS</span><h2 class="text-3xl font-extrabold text-[#f4ebe3] tracking-tight mt-1">Featured Case Studies</h2></div>
+        <span class="font-mono text-xs text-neutral-600">01 / 02</span>
+      </div>
+      <div class="space-y-10">
+        <article class="border border-[#40363a] bg-[#211c1f] hover:border-neutral-600 transition-colors">
+          <div class="border-b border-[#40363a] px-6 py-3 bg-[#1c181b] flex flex-wrap gap-2 justify-between items-center font-mono text-xs">
+            <span class="text-neutral-400">PROJECT_ID: M30_FLOODED</span><span class="text-red-400">STATUS: PROTOTYPE // ACTIVE</span>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-8 p-6 lg:p-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]"><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Unity 6 LTS</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Rigidbody Torques</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Blender GIS Pipeline</span></div>
+              <div><h3 class="text-3xl lg:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">M-30 Flooded</h3><p class="text-neutral-400 text-sm sm:text-base mt-4 leading-relaxed">Physics navigation prototype exploring urban kayak torque, alternating paddle input, hydrodynamic drag and a real-world GIS-to-collider workflow.</p></div>
+              <div class="pt-6 border-t border-[#40363a] flex flex-wrap items-center justify-between gap-4"><span class="font-mono text-xs text-neutral-500">ROLE: TECH &amp; GAMEPLAY DESIGNER</span><a href="m30-canoe.html" class="inline-flex items-center gap-3 rounded-full font-semibold text-sm text-black bg-red-400 px-5 py-2.5 hover:bg-red-300 transition-colors"><span>Open breakdown</span> &rarr;</a></div>
+            </div>
+            <div class="lg:col-span-6"><figure class="project-shot aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl relative overflow-hidden"><img src="./assets/img/covers/2026317942752_1.jpg" alt="Imagen placeholder de gameplay para M-30 Flooded" class="w-full h-full object-cover" loading="lazy"><figcaption><span>PLACEHOLDER IMAGE</span><span>M-30 FLOODED / PLAYTEST</span></figcaption></figure></div>
+          </div>
+        </article>
+
+        <article class="border border-[#40363a] bg-[#211c1f] hover:border-neutral-600 transition-colors">
+          <div class="border-b border-[#40363a] px-6 py-3 bg-[#1c181b] flex flex-wrap gap-2 justify-between items-center font-mono text-xs">
+            <span class="text-neutral-400">PROJECT_ID: DOKHMA</span><span class="text-red-400">STATUS: COMPLETED // TFG 2026</span>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-8 p-6 lg:p-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="flex flex-wrap gap-2 font-mono text-[11px]"><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Systems Design</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Wave Balancing</span><span class="bg-[#2b2428] border border-[#57464b] px-2.5 py-1 text-[#f4ebe3]">Roguelite Economy</span></div>
+              <div><h3 class="text-3xl lg:text-4xl font-extrabold text-[#f4ebe3] tracking-tight">DOKHMA</h3><p class="text-neutral-400 text-sm sm:text-base mt-4 leading-relaxed">Systems architecture and economy balancing for a tactical 3D wave roguelite. Formulated mathematical curves for sacrificial altars, asymmetric 4-archetype tuning and strict dual-weapon loadouts across 12 escalating waves.</p></div>
+              <div class="pt-6 border-t border-[#40363a] flex flex-wrap items-center justify-between gap-4"><span class="font-mono text-xs text-neutral-500">ROLE: LEAD SYSTEMS DESIGNER</span><a href="dokhma.html" class="inline-flex items-center gap-3 rounded-full font-semibold text-sm text-black bg-red-400 px-5 py-2.5 hover:bg-red-300 transition-colors"><span>Open breakdown</span> &rarr;</a></div>
+            </div>
+            <div class="lg:col-span-6"><figure class="project-shot aspect-video w-full border border-[#40363a] bg-[#1c181b] rounded-xl relative overflow-hidden"><img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="Imagen placeholder de gameplay para DOKHMA" class="w-full h-full object-cover" loading="lazy"><figcaption><span>PLACEHOLDER IMAGE</span><span>DOKHMA / SYSTEMS</span></figcaption></figure></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="recognition" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-16 border-t border-[#332b2f] relative z-10">
+      <div class="mb-10"><span class="font-mono text-xs text-red-400 tracking-wider">RECORD ARCHIVE</span><h2 class="text-2xl font-bold text-[#f4ebe3] tracking-tight mt-1">Milestones &amp; Jams</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="border border-[#40363a] bg-[#211c1f] p-6 space-y-4">
+          <div class="flex justify-between gap-4 font-mono text-xs"><span class="text-red-400 uppercase font-bold">Academic evaluation</span><span class="text-neutral-500">UDIT · 2026</span></div>
+          <h3 class="text-xl font-bold text-[#f4ebe3]">Degree Final Project (TFG)</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Authored systems documentation, balance spreadsheets and weapon telemetry for DOKHMA. Managed internal playtest iterations across a 12-wave progression structure.</p>
+        </article>
+        <article class="border border-[#40363a] bg-[#211c1f] p-6 space-y-4">
+          <div class="flex justify-between gap-4 font-mono text-xs"><span class="text-red-400 uppercase font-bold">Game jam sprint</span><span class="text-neutral-500">48-hour sprint · 2025</span></div>
+          <h3 class="text-xl font-bold text-[#f4ebe3]">Mechanics Prototype Jam</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">Designed player movement feedback, screen-shake curves and physical kinetic responses within a strict 48-hour development constraint.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="games" class="max-w-[1440px] mx-auto px-4 lg:px-12 py-16 border-t border-[#332b2f] relative z-10">
+      <div class="mb-10"><span class="font-mono text-xs text-red-400 tracking-wider">BUILD REPOSITORY</span><h2 class="text-2xl font-bold text-[#f4ebe3] tracking-tight mt-1">Playable Archive</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
+          <figure class="archive-cover cover-dokhma" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Sacrifice · survive · ascend</span><strong>DOKHMA</strong></div><img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="Imagen placeholder de portada para DOKHMA" loading="lazy"><span class="cover-placeholder-tag">PLACEHOLDER</span></figure>
+          <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>Unity 6 / PC</span><span class="text-red-400">Playable</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">DOKHMA</h3><p class="text-xs text-neutral-400 leading-relaxed">3D wave-survival roguelite with 4 asymmetric archetypes and sacrificial altar progression.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">LEAD SYSTEMS</span><a href="https://devilnax.itch.io/" target="_blank" rel="noopener noreferrer" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Itch.io profile &rarr;</a></div></div>
+        </article>
+        <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
+          <figure class="archive-cover cover-m30" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Urban water · physical navigation</span><strong>M-30<br>Flooded</strong></div><img src="./assets/img/covers/2026317942752_1.jpg" alt="Imagen placeholder de portada para M-30 Flooded" loading="lazy"><span class="cover-placeholder-tag">PLACEHOLDER</span></figure>
+          <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>Unity 6 / C#</span><span class="text-amber-400">Prototype</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">M-30 Flooded</h3><p class="text-xs text-neutral-400 leading-relaxed">Physics navigation prototype exploring urban kayak torque and hydrodynamic drag models.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">TECH DESIGN</span><a href="m30-canoe.html" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Devlog &rarr;</a></div></div>
+        </article>
+        <article class="border border-[#40363a] bg-[#211c1f] flex flex-col justify-between">
+          <figure class="archive-cover cover-experiment" data-cover><div class="archive-cover-fallback" aria-hidden="true"><span class="cover-label">Kinetic response · rapid prototype</span><strong>Rapid<br>Experiment</strong></div><img src="./assets/img/covers/istockphoto-1744748227-612x612.jpg" alt="Imagen placeholder de portada para Rapid Experiment" loading="lazy"><span class="cover-placeholder-tag">PLACEHOLDER</span></figure>
+          <div class="p-6 flex flex-1 flex-col justify-between"><div class="space-y-3"><div class="flex justify-between font-mono text-[10px] text-neutral-500 uppercase"><span>WebGL</span><span class="text-neutral-400">Sprint</span></div><h3 class="text-xl font-bold text-[#f4ebe3]">Rapid Experiment</h3><p class="text-xs text-neutral-400 leading-relaxed">Fast gameplay mechanic experiment testing player responsiveness and kinetic inertia curves.</p></div><div class="pt-6 mt-6 border-t border-[#40363a] flex justify-between items-center font-mono text-xs"><span class="text-neutral-500">MECHANICS</span><a href="https://devilnax.itch.io/" target="_blank" rel="noopener noreferrer" class="text-[#f4ebe3] hover:text-red-400 transition-colors uppercase font-bold">Itch.io profile &rarr;</a></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="w-full border-t border-[#40363a] bg-[#171416] py-16 relative z-10">
+    <div class="max-w-[1440px] mx-auto px-4 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-7 space-y-4"><span class="font-mono text-xs text-red-400">COMMS CHANNELS</span><h2 class="text-2xl sm:text-3xl font-bold text-[#f4ebe3]">Open to Technical &amp; Systems Roles.</h2><p class="text-neutral-400 text-sm max-w-lg leading-relaxed">Available for Junior / Technical Game Designer and QA Tester positions. Reach out for design specs, balancing sheets or playable builds.</p><div class="pt-2"><a href="mailto:ignaciolucena12@gmail.com" class="inline-block rounded-full border border-[#57464b] bg-[#2b2428] px-5 py-2.5 font-mono text-xs text-[#f4ebe3] hover:border-red-400 hover:text-red-400 transition-colors">ignaciolucena12@gmail.com</a></div></div>
+      <div class="md:col-span-5 flex flex-col justify-between md:items-end font-mono text-xs space-y-4"><div class="flex flex-col gap-2 w-full md:w-auto"><a href="https://github.com/NLM00" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#40363a] bg-[#211c1f] px-4 py-2 hover:border-red-400 transition-colors flex justify-between items-center gap-6"><span class="text-neutral-400">GITHUB</span><span class="text-[#f4ebe3]">NLM00 &rarr;</span></a><a href="https://www.linkedin.com/in/ignacio-lucena-dev/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#40363a] bg-[#211c1f] px-4 py-2 hover:border-red-400 transition-colors flex justify-between items-center gap-6"><span class="text-neutral-400">LINKEDIN</span><span class="text-[#f4ebe3]">in/ignacio-lucena-dev &rarr;</span></a><a href="https://devilnax.itch.io/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[#40363a] bg-[#211c1f] px-4 py-2 hover:border-red-400 transition-colors flex justify-between items-center gap-6"><span class="text-neutral-400">ITCH.IO</span><span class="text-[#f4ebe3]">devilnax &rarr;</span></a></div><div class="text-[11px] text-neutral-600">&copy; 2026 IGNACIO LUCENA // ALL RIGHTS RESERVED</div></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="m5 14 7-7 7 7M12 7v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script>
+    document.querySelectorAll('img').forEach(image => {
+      const frame = image.closest('.hero-slide, .archive-cover, .project-shot, .relative');
+      if (!frame) return;
+      frame.classList.add('media-loading');
+      const finish = loaded => {
+        frame.classList.remove('media-loading');
+        frame.classList.add(loaded ? 'media-ready' : 'media-error');
+      };
+      image.addEventListener('load', () => finish(true), { once: true });
+      image.addEventListener('error', () => finish(false), { once: true });
+      if (image.complete) finish(image.naturalWidth > 0);
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealTargets = document.querySelectorAll('main > section:not(.hero), footer, .hero-copy');
+      revealTargets.forEach(target => target.setAttribute('data-reveal', ''));
+      document.body.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealTargets.forEach(target => revealObserver.observe(target));
+    }
+
+    const backToTop = document.querySelector('.back-to-top');
+    const updateBackToTop = () => backToTop?.classList.toggle('is-visible', window.scrollY > 480);
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTop?.addEventListener('click', () => {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.scrollTo({ top: 0, behavior });
+    });
+
+    document.querySelectorAll('[data-cover] img').forEach(image => {
+      const cover = image.closest('[data-cover]');
+      image.addEventListener('load', () => cover.classList.add('has-image'));
+      image.addEventListener('error', () => image.remove());
+      if (image.complete && image.naturalWidth > 0) cover.classList.add('has-image');
+    });
+
+    (() => {
+      const slides = [...document.querySelectorAll('.hero-slide')];
+      const buttons = [...document.querySelectorAll('.slide-indicator')];
+      const glow = document.querySelector('.cursor-glow');
+      if (!slides.length) return;
+
+      let currentSlide = 0;
+      let timer;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const hero = slides[0].closest('.hero');
+
+      function setSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const isActive = i === currentSlide;
+          slide.style.opacity = isActive ? '1' : '0';
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+        buttons.forEach((button, i) => {
+          const isActive = i === currentSlide;
+          button.setAttribute('aria-pressed', String(isActive));
+          button.classList.toggle('text-red-300', isActive);
+          button.classList.toggle('border-red-500', isActive);
+          button.classList.toggle('bg-red-500/20', isActive);
+          button.classList.toggle('text-neutral-400', !isActive);
+          button.classList.toggle('border-[#57464b]', !isActive);
+          button.classList.toggle('bg-[#2b2428]/70', !isActive);
+        });
+      }
+
+      function stopAutoplay() { window.clearInterval(timer); }
+      function startAutoplay() {
+        stopAutoplay();
+        if (!reducedMotion.matches && slides.length > 1) {
+          timer = window.setInterval(() => setSlide(currentSlide + 1), 6000);
+        }
+      }
+
+      buttons.forEach(button => button.addEventListener('click', () => {
+        setSlide(Number(button.dataset.slide));
+        startAutoplay();
+      }));
+      hero?.addEventListener('mouseenter', stopAutoplay);
+      hero?.addEventListener('mouseleave', startAutoplay);
+      hero?.addEventListener('focusin', stopAutoplay);
+      hero?.addEventListener('focusout', startAutoplay);
+      reducedMotion.addEventListener?.('change', startAutoplay);
+
+      if (glow && window.matchMedia('(pointer: fine)').matches && !reducedMotion.matches) {
+        window.addEventListener('pointermove', event => {
+          glow.style.left = `${event.clientX}px`;
+          glow.style.top = `${event.clientY}px`;
+        }, { passive: true });
+      }
+
+      setSlide(0);
+      startAutoplay();
+    })();
+  </script>
+<script id="language-script">
+(() => {
+  // Each pair contains the English and Spanish versions of a visible phrase.
+  const phrases = [
+    ["TECHNICAL & SYSTEMS GAME DESIGN", "DISEÑO TÉCNICO Y DE SISTEMAS"],
+    ["PROJECT_ID: M30_FLOODED", "ID_PROYECTO: M30_FLOODED"], ["PROJECT_ID: DOKHMA", "ID_PROYECTO: DOKHMA"],
+    ["01.About", "01.Perfil"], ["02.Work", "02.Proyectos"],
+    ["03.Milestones", "03.Hitos"], ["04.Archive", "04.Archivo"],
+    ["DESIGNING GAMES WITH A LITTLE ATTITUDE", "DISEÑANDO JUEGOS CON ACTITUD"],
+    ["Designing game systems, numerical curves, and tactile mechanics.", "Diseño sistemas de juego, curvas numéricas y mecánicas táctiles."],
+    ["I connect mathematical economy balancing with physical game feel in <span class=\"text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4\">Unity 6 (C#)</span>.", "Conecto el balance matemático de economías con las sensaciones físicas de juego en <span class=\"text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4\">Unity 6 (C#)</span>."],
+    ["FEATURED:", "DESTACADOS:"], ["01.DOKHMA", "01.DOKHMA"], ["02.M30_CANOE", "02.M30_CANOA"], ["03.SYSTEMS", "03.SISTEMAS"],
+    ["ABOUT ME & PHILOSOPHY", "SOBRE MÍ Y MI FILOSOFÍA"],
+    ["Bridging design rules and playable feel.", "Conectando reglas de diseño y sensaciones de juego."],
+    ["Graduado en Diseño y Desarrollo de Videojuegos por <strong class=\"text-[#f4ebe3]\">UDIT</strong>. Mi trabajo se sitúa entre la concepción de reglas lógicas y su implementación en motor: valido cada decisión mediante prototipos rápidos en <strong class=\"text-[#f4ebe3]\">Unity (C#)</strong>.", "Graduate in Game Design and Development at <strong class=\"text-[#f4ebe3]\">UDIT</strong>. My work bridges the design of logical rules and their implementation in an engine. I validate decisions through rapid prototypes in <strong class=\"text-[#f4ebe3]\">Unity (C#)</strong>."],
+    ["En mi TFG (<strong class=\"text-neutral-200\">DOKHMA</strong>) lideré el balanceo de sistemas de combate asimétrico, diseñando economías de oleadas e iterando con telemetría. Actualmente desarrollo el prototipo de navegación física de <strong class=\"text-neutral-200\">M-30 Flooded</strong>, explorando inercias de paleo alterno y la conversión de entornos reales en mallas de colisión jugables.", "For my final degree project (<strong class=\"text-neutral-200\">DOKHMA</strong>) I led the balancing of asymmetric combat systems, designing wave economies and iterating with telemetry. I am currently developing the physical navigation prototype <strong class=\"text-neutral-200\">M-30 Flooded</strong>, exploring alternating paddle inertia and converting real environments into playable collision meshes."],
+    ["Core focus", "Especialidad"], ["Systems & Prototyping", "Sistemas y prototipado"], ["Engine", "Motor"], ["Target roles", "Puestos objetivo"], ["Tech Design / QA", "Diseño técnico / QA"],
+    ["SELECTED WORKS", "TRABAJOS SELECCIONADOS"], ["Featured Case Studies", "Estudios de caso destacados"],
+    ["STATUS: PROTOTYPE // ACTIVE", "ESTADO: PROTOTIPO // ACTIVO"], ["STATUS: COMPLETED // TFG 2026", "ESTADO: COMPLETADO // TFG 2026"],
+    ["Rigidbody Torques", "Torsión de cuerpos rígidos"], ["Blender GIS Pipeline", "Flujo SIG en Blender"], ["Systems Design", "Diseño de sistemas"], ["Wave Balancing", "Balance de oleadas"], ["Roguelite Economy", "Economía roguelite"],
+    ["Physics navigation prototype exploring urban kayak torque, alternating paddle input, hydrodynamic drag and a real-world GIS-to-collider workflow.", "Prototipo de navegación física que explora el giro de un kayak urbano, el paleo alterno, la resistencia hidrodinámica y la conversión de datos SIG en colisiones."],
+    ["Systems architecture and economy balancing for a tactical 3D wave roguelite. Formulated mathematical curves for sacrificial altars, asymmetric 4-archetype tuning and strict dual-weapon loadouts across 12 escalating waves.", "Arquitectura de sistemas y balance de economía para un roguelite táctico 3D por oleadas. Diseñé curvas matemáticas para altares de sacrificio y ajusté cuatro arquetipos asimétricos con dos armas a lo largo de 12 oleadas."],
+    ["ROLE: TECH & GAMEPLAY DESIGNER", "ROL: DISEÑADOR TÉCNICO Y DE GAMEPLAY"], ["ROLE: LEAD SYSTEMS DESIGNER", "ROL: RESPONSABLE DE SISTEMAS"], ["Open breakdown", "Ver estudio de caso"],
+    ["RECORD ARCHIVE", "ARCHIVO DE HITOS"], ["Milestones & Jams", "Hitos y jams"], ["Academic evaluation", "Evaluación académica"], ["Degree Final Project (TFG)", "Trabajo de fin de grado (TFG)"],
+    ["Authored systems documentation, balance spreadsheets and weapon telemetry for DOKHMA. Managed internal playtest iterations across a 12-wave progression structure.", "Redacté documentación de sistemas, hojas de balance y telemetría de armas para DOKHMA. Gestioné las iteraciones de pruebas internas en una progresión de 12 oleadas."],
+    ["Game jam sprint", "Sprint de game jam"], ["48-hour sprint · 2025", "Sprint de 48 horas · 2025"], ["Mechanics Prototype Jam", "Jam de prototipos de mecánicas"],
+    ["Designed player movement feedback, screen-shake curves and physical kinetic responses within a strict 48-hour development constraint.", "Diseñé la respuesta del movimiento, curvas de vibración de cámara y respuestas físicas durante un desarrollo de 48 horas."],
+    ["BUILD REPOSITORY", "REPOSITORIO DE BUILDS"], ["Playable Archive", "Archivo jugable"], ["Playable", "Jugable"], ["Prototype", "Prototipo"], ["Sprint", "Sprint"],
+    ["3D wave-survival roguelite with 4 asymmetric archetypes and sacrificial altar progression.", "Roguelite 3D de supervivencia por oleadas con cuatro arquetipos asimétricos y progresión mediante altares de sacrificio."],
+    ["Physics navigation prototype exploring urban kayak torque and hydrodynamic drag models.", "Prototipo de navegación física que explora el giro de un kayak urbano y modelos de resistencia hidrodinámica."],
+    ["Rapid Experiment", "Experimento rápido"], ["Fast gameplay mechanic experiment testing player responsiveness and kinetic inertia curves.", "Experimento de mecánicas que evalúa la respuesta del jugador y las curvas de inercia cinética."],
+    ["LEAD SYSTEMS", "SISTEMAS"], ["TECH DESIGN", "DISEÑO TÉCNICO"], ["MECHANICS", "MECÁNICAS"], ["Devlog →", "Diario de desarrollo →"], ["Play →", "Jugar →"],
+    ["COMMS CHANNELS", "CONTACTO"], ["Open to Technical & Systems Roles.", "Disponible para puestos de diseño técnico y de sistemas."],
+    ["Available for Junior / Technical Game Designer and QA Tester positions. Reach out for design specs, balancing sheets or playable builds.", "Busco puestos de diseño de videojuegos júnior, diseño técnico y QA. Escríbeme para consultar documentos de diseño, hojas de balance o versiones jugables."],
+    ["TECHNICAL & SYSTEMS GAME DESIGN", "DISEÑO TÉCNICO Y DE SISTEMAS"],
+    ["← All projects", "← Todos los proyectos"], ["PROJECT BREAKDOWN", "ESTUDIO DE CASO"], ["Physics navigation", "Navegación física"], ["GIS → collider pipeline", "Flujo SIG → colisiones"],
+    ["A physical navigation prototype exploring how alternating paddle input, kayak torque and hydrodynamic drag shape movement through an urban environment.", "Un prototipo de navegación física que explora cómo el paleo alterno, el giro del kayak y la resistencia hidrodinámica determinan el movimiento en un entorno urbano."],
+    ["01 // THE PROJECT", "01 // EL PROYECTO"], ["Making water navigation feel physical.", "Una navegación acuática con sensación física."],
+    ["M-30 Flooded is an active prototype focused on the relationship between player input and a kayak’s movement. The design work centres on alternating paddle strokes, rotational response and drag, so steering is expressed through momentum and timing.", "M-30 Flooded es un prototipo centrado en la relación entre las acciones del jugador y el movimiento del kayak. El diseño explora el paleo alterno, la rotación y la resistencia para que el control dependa del impulso y del ritmo."],
+    ["The project also explores turning real-world surroundings into a playable space through a GIS-to-Blender workflow and collider setup in Unity.", "El proyecto también explora cómo convertir entornos reales en espacios jugables mediante un flujo de SIG a Blender y la configuración de colisiones en Unity."],
+    ["PROJECT DATA", "DATOS DEL PROYECTO"], ["Role", "Rol"], ["Technical & Gameplay Designer", "Diseñador técnico y de gameplay"], ["Status", "Estado"], ["Prototype in development", "Prototipo en desarrollo"], ["Focus", "Enfoque"], ["Movement physics · environment pipeline", "Física del movimiento · flujo de entornos"],
+    ["02 // DESIGN FOCUS", "02 // DISEÑO"], ["Three connected systems.", "Tres sistemas conectados."], ["A / INPUT", "A / ENTRADA"], ["B / RESPONSE", "B / RESPUESTA"], ["C / SPACE", "C / ESPACIO"],
+    ["Alternating paddle strokes", "Paladas alternas"], ["The prototype investigates how left and right paddle inputs can communicate rhythm, direction and forward movement.", "El prototipo estudia cómo las entradas de paleo izquierdo y derecho comunican ritmo, dirección y avance."],
+    ["Torque and drag", "Giro y resistencia"], ["Rigidbody torques and hydrodynamic drag form the core handling questions, connecting input to rotation and momentum.", "Los momentos de torsión y la resistencia hidrodinámica conectan las entradas con la rotación y el impulso."],
+    ["Real-world environment", "Entorno real"], ["A GIS-to-Blender workflow is used to explore how real surroundings can become navigable geometry and colliders.", "Un flujo de SIG a Blender explora cómo convertir entornos reales en geometría navegable y colisiones."],
+    ["KEEP EXPLORING", "SIGUE EXPLORANDO"], ["See the systems case study.", "Consulta el estudio de sistemas."], ["DOKHMA focuses on wave progression, archetype balance and roguelite economy.", "DOKHMA se centra en la progresión de oleadas, el balance de arquetipos y la economía roguelite."], ["Open DOKHMA", "Ver DOKHMA"],
+    ["Systems design", "Diseño de sistemas"], ["Wave balancing", "Balance de oleadas"], ["Roguelite economy", "Economía roguelite"],
+    ["Systems architecture and economy balancing for a tactical 3D wave-survival roguelite built around asymmetric archetypes and altar progression.", "Arquitectura de sistemas y balance económico para un roguelite táctico 3D de supervivencia por oleadas, con arquetipos asimétricos y progresión mediante altares."],
+    ["A wave-survival game shaped by trade-offs.", "Un juego de supervivencia por oleadas basado en decisiones."],
+    ["DOKHMA is a tactical 3D roguelite structured around 12 escalating waves. Its progression combines four asymmetric archetypes, dual-weapon loadouts and sacrificial altar systems.", "DOKHMA es un roguelite táctico 3D de 12 oleadas de dificultad creciente. Su progresión combina cuatro arquetipos asimétricos, dos armas y altares de sacrificio."],
+    ["My work centred on the system relationships that shape a run: balancing archetypes and weapon combinations, and formulating mathematical curves for the altar economy and wave progression.", "Mi trabajo se centró en las relaciones entre sistemas durante una partida, equilibrando arquetipos y combinaciones de armas y formulando curvas matemáticas para la economía de altares y la progresión."],
+    ["Lead Systems Designer", "Responsable de diseño de sistemas"], ["Context", "Contexto"], ["Degree Final Project · UDIT", "Trabajo de fin de grado · UDIT"], ["Completed · 2026", "Completado · 2026"], ["Scope", "Alcance"], ["12 waves · 4 archetypes · dual weapons", "12 oleadas · 4 arquetipos · dos armas"],
+    ["02 // SYSTEMS BREAKDOWN", "02 // ANÁLISIS DE SISTEMAS"], ["Balancing progression and player choice.", "Equilibrando la progresión y las decisiones."], ["A / PROGRESSION", "A / PROGRESIÓN"], ["B / ROSTER", "B / ARQUETIPOS"], ["C / ECONOMY", "C / ECONOMÍA"],
+    ["12 escalating waves", "12 oleadas de dificultad creciente"], ["Progression curves and wave economies were designed and iterated to support a readable increase in challenge over a complete run.", "Diseñé e iteré curvas de progresión y economías de oleadas para conseguir un aumento claro del reto durante una partida."],
+    ["Four asymmetric archetypes", "Cuatro arquetipos asimétricos"], ["Archetype tuning addressed the different strengths of each character while accounting for strict dual-weapon loadouts.", "El ajuste de arquetipos tuvo en cuenta las fortalezas de cada personaje y sus combinaciones de dos armas."],
+    ["Sacrificial altar curves", "Curvas de altares de sacrificio"], ["Mathematical curves framed the altar economy and its place within the wave-by-wave progression structure.", "Las curvas matemáticas definieron la economía de altares y su papel en la progresión por oleadas."],
+    ["03 // ITERATION", "03 // ITERACIÓN"], ["Playtest, measure, adjust.", "Probar, medir y ajustar."],
+    ["Balance work was supported by design documentation, spreadsheets and weapon telemetry. Internal playtests informed successive iterations across the 12-wave structure.", "El balance se apoyó en documentación, hojas de cálculo y telemetría de armas. Las pruebas internas guiaron las iteraciones de las 12 oleadas."],
+    ["DESIGN DELIVERABLES", "ENTREGABLES DE DISEÑO"], ["Balance spreadsheets and mathematical curves", "Hojas de balance y curvas matemáticas"], ["Weapon telemetry and playtest iteration", "Telemetría de armas e iteración de pruebas"], ["Systems documentation for wave progression", "Documentación de sistemas de progresión"],
+    ["See the movement prototype.", "Consulta el prototipo de movimiento."], ["M-30 Flooded explores physical kayak navigation and a GIS-to-collider workflow.", "M-30 Flooded explora la navegación física en kayak y un flujo de SIG a colisiones."], ["Open M-30 Flooded", "Ver M-30 Flooded"],
+    ["← Back to Ignacio’s portfolio", "← Volver al portfolio de Ignacio"], ["M-30 FLOODED // CASE STUDY", "M-30 FLOODED // ESTUDIO DE CASO"], ["DOKHMA // CASE STUDY", "DOKHMA // ESTUDIO DE CASO"],
+    ["PLACEHOLDER ART", "ARTE PROVISIONAL"], ["PLACEHOLDER IMAGE", "IMAGEN PROVISIONAL"], ["PLACEHOLDER", "PROVISIONAL"],
+    ["Playable", "Jugable"], ["PROTOTYPE", "PROTOTIPO"], ["SYSTEMS", "SISTEMAS"],
+    ["Sacrifice · survive · ascend", "Sacrifica · sobrevive · asciende"],
+    ["Urban water · physical navigation", "Agua urbana · navegación física"],
+    ["Kinetic response · rapid prototype", "Respuesta cinética · prototipo rápido"]
+  ];
+
+  const normalize = value => value.replace(/\s+/g, " ").trim();
+  const lookup = new Map();
+  for (const [en, es] of phrases) {
+    // HTML phrases are handled separately to preserve their formatting.
+    if (!en.includes("<")) {
+      lookup.set(normalize(en), { en, es });
+      lookup.set(normalize(es), { en, es });
+    }
+  }
+  const rich = phrases.filter(([en]) => en.includes("<")).map(([first, second]) =>
+    first.startsWith("I connect") ? [first, second] : [second, first]
+  );
+  const richElements = new Map();
+  document.querySelectorAll("main p").forEach(element => {
+    const text = normalize(element.textContent);
+    const pair = rich.find(([en, es]) => {
+      const start = value => normalize(value.replace(/<[^>]*>/g, "")).slice(0, 24);
+      return text.startsWith(start(en)) || text.startsWith(start(es));
+    });
+    if (pair) richElements.set(element, pair);
+  });
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest("script, style, [data-language-toggle]") || richElements.has(node.parentElement.closest("p"))) continue;
+    const pair = lookup.get(normalize(node.nodeValue));
+    if (pair) nodes.push({ node, pair, before: node.nodeValue.match(/^\s*/)[0], after: node.nodeValue.match(/\s*$/)[0] });
+  }
+  const attributes = [
+    ["Main navigation", "Navegación principal"],
+    ["Hero image controls", "Controles de imágenes destacadas"],
+    ["Show DOKHMA image", "Mostrar imagen de DOKHMA"],
+    ["Show M-30 Canoe image", "Mostrar imagen de M-30 Canoa"],
+    ["Show systems image", "Mostrar imagen de sistemas"],
+    ["Ignacio Lucena, inicio", "Ignacio Lucena, home"],
+    ["Ignacio Lucena — portfolio home", "Ignacio Lucena — inicio del portfolio"],
+    ["Placeholder screenshot for the M-30 Flooded project; final gameplay capture will replace it", "Captura provisional de M-30 Flooded; se sustituirá por una captura final"],
+    ["Placeholder screenshot for DOKHMA; final game capture will replace it", "Captura provisional de DOKHMA; se sustituirá por una captura final"],
+    ["Imagen placeholder de gameplay para M-30 Flooded", "Placeholder gameplay image for M-30 Flooded"],
+    ["Imagen placeholder de gameplay para DOKHMA", "Placeholder gameplay image for DOKHMA"],
+    ["Imagen placeholder de portada para DOKHMA", "Placeholder cover image for DOKHMA"],
+    ["Imagen placeholder de portada para M-30 Flooded", "Placeholder cover image for M-30 Flooded"],
+    ["Imagen placeholder de portada para Rapid Experiment", "Placeholder cover image for Rapid Experiment"],
+    ["Imagen placeholder de un videojuego; no es la foto de Ignacio", "Placeholder game image; this is not a photo of Ignacio"]
+  ];
+  const translatedAttributes = [];
+  for (const element of document.querySelectorAll("[aria-label], [alt]")) {
+    for (const attr of ["aria-label", "alt"]) {
+      const pair = attributes.find(values => values.includes(element.getAttribute(attr)));
+      if (pair) {
+        // The home link is Spanish in the source markup.
+        const values = pair[0] === "Ignacio Lucena, inicio" ? [pair[1], pair[0]] :
+          pair[0].startsWith("Imagen placeholder") ? [pair[1], pair[0]] : pair;
+        translatedAttributes.push({ element, attr, values });
+      }
+    }
+  }
+  const button = document.querySelector("[data-language-toggle]");
+  const originalTitle = document.title;
+  const readLanguage = () => {
+    try { return localStorage.getItem("portfolio-language") === "es" ? "es" : "en"; }
+    catch { return "en"; }
+  };
+  let language = readLanguage();
+  function render() {
+    const index = language === "es" ? 1 : 0;
+    document.documentElement.lang = language;
+    document.title = language === "en" ? originalTitle : originalTitle
+      .replace("Technical & Systems Game Designer", "Diseñador técnico y de sistemas")
+      .replace("Project Breakdown", "Estudio de caso")
+      .replace("Systems Design Breakdown", "Estudio de sistemas");
+    nodes.forEach(({ node, pair, before, after }) => { node.nodeValue = before + pair[language] + after; });
+    richElements.forEach((pair, element) => { element.innerHTML = pair[index]; });
+    translatedAttributes.forEach(({ element, attr, values }) => element.setAttribute(attr, values[index]));
+    if (button) {
+      button.dataset.language = language;
+      button.setAttribute("aria-label", language === "en" ? "Cambiar a español" : "Switch to English");
+      button.title = language === "en" ? "Español" : "English";
+    }
+  }
+  button?.addEventListener("click", () => {
+    language = language === "en" ? "es" : "en";
+    try { localStorage.setItem("portfolio-language", language); } catch {}
+    render();
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === "portfolio-language") { language = readLanguage(); render(); }
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
+\n\n===== dokhma.html =====\n<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#171416] text-neutral-300">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171416">
+  <meta name="description" content="DOKHMA — a tactical 3D wave-survival roguelite systems design case study by Ignacio Lucena.">
+  <title>DOKHMA — Systems Design Breakdown | Ignacio Lucena</title>
+  <link rel="icon" type="image/png" href="./assets/img/devilnax-logo-crop.png">
+<style id="language-styles">
+.language-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  width: 5.25rem;
+  height: 2.6rem;
+  padding: 3px;
+  border: 1px solid #57464b;
+  border-radius: 999px;
+  background: #352b30;
+  box-shadow: inset 0 2px 5px #0005;
+  cursor: pointer;
+  isolation: isolate;
+  transition: background-color .25s, border-color .2s;
+}
+.language-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4ebe3;
+  box-shadow: 0 2px 6px #0006;
+  transition: transform .25s ease;
+}
+.language-toggle[data-language="es"] { background: #a9332b; border-color: #fa5144; }
+.language-toggle[data-language="es"]::before { transform: translateX(2.7rem); }
+.language-toggle .flag-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.language-toggle .flag-icon {
+  display: block;
+  width: 1.45rem;
+  height: .95rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #0003;
+}
+.language-toggle:hover, .language-toggle:focus-visible {
+  border-color: #fa5144;
+  outline: 2px solid #fa514466;
+  outline-offset: 3px;
+}
+.language-header-actions { display: flex; align-items: center; gap: .75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .language-toggle, .language-toggle::before { transition: none; }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-padding-top: 6rem; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'Space Mono', monospace; }
+    .brand-mark { display: block; width: 5.5rem; height: 5.5rem; flex: 0 0 auto; object-fit: contain; }
+    .hero-image { background:#272124; }
+    .hero-image img { display:block; width:100%; height:100%; object-fit:cover; }
+    .hero-copy > * { animation: enter .65s both; }
+    .hero-copy > *:nth-child(2) { animation-delay:.1s; }
+    .hero-copy > *:nth-child(3) { animation-delay:.2s; }
+    @keyframes enter { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .image-frame { position:relative; background:#282124; overflow:hidden; }
+    .image-frame::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.075) 45%,transparent 65%); background-size:220% 100%; animation:shimmer 1.5s linear infinite; }
+    .image-frame.is-ready::before { display:none; }
+    .image-frame img { opacity:0; transition:opacity .35s ease; }
+    .image-frame.is-ready img { opacity:1; }
+    @keyframes shimmer { to { background-position:-220% 0; } }
+    .reveal { transition:opacity .6s ease, transform .6s ease; }
+    .reveal-ready .reveal { opacity:0; transform:translateY(18px); }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    a:focus-visible { outline:2px solid #ff7668; outline-offset:4px; }
+    a { -webkit-tap-highlight-color:transparent; }
+    .action-link { transition:transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .action-link:hover { transform:translateY(-2px); }
+    @view-transition { navigation:auto; }
+    ::view-transition-old(root) { animation:page-out .18s ease both; }
+    ::view-transition-new(root) { animation:page-in .3s ease both; }
+    @keyframes page-out { to { opacity:0; transform:translateY(-5px); } }
+    @keyframes page-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:760px) { html { scroll-padding-top:5.5rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#171416] text-neutral-300 antialiased selection:bg-red-300 selection:text-black">
+  <header class="sticky top-0 z-50 border-b border-[#40363a] bg-[#171416]/90 backdrop-blur-md">
+    <div class="mx-auto flex min-h-24 max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 lg:px-12">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Ignacio Lucena — portfolio home">
+        <img class="brand-mark" src="./assets/img/devilnax-logo-crop.png" alt="" width="88" height="88">
+        <span class="text-xs leading-tight"><span class="block font-bold text-[#f4ebe3]">IGNACIO LUCENA</span><span class="mono mt-1 block text-[9px] tracking-wide text-neutral-500">TECHNICAL &amp; SYSTEMS GAME DESIGN</span></span>
+      </a>
+      <div class="language-header-actions"><a href="index.html#projects" class="action-link rounded-full border border-[#57464b] bg-[#2b2428] px-4 py-2 text-xs font-semibold text-[#f4ebe3] hover:border-red-400 hover:text-red-300">← All projects</a><button type="button" class="language-toggle" data-language-toggle data-language="en" aria-label="Switch to Spanish">
+          <span class="flag-option flag-en" aria-hidden="true"><svg class="flag-icon" viewBox="0 0 30 18"><path fill="#24447b" d="M0 0h30v18H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cf2938" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="7" d="M15 0v18M0 9h30"/><path stroke="#cf2938" stroke-width="4" d="M15 0v18M0 9h30"/></svg></span>
+          <span class="flag-option flag-es" aria-hidden="true"><svg class="flag-icon" viewBox="0 0 30 18"><path fill="#aa151b" d="M0 0h30v18H0z"/><path fill="#f1bf00" d="M0 4.5h30v9H0z"/><path fill="#aa151b" d="M8 7h3v3l-1.5 1L8 10z"/></svg></span>
+        </button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="relative isolate overflow-hidden border-b border-[#40363a]">
+      <div class="absolute inset-0 -z-10 opacity-45">
+        <img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#171416] via-[#171416]/85 to-[#171416]/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#171416] via-transparent to-[#171416]/45"></div>
+      </div>
+      <div class="mx-auto max-w-[1440px] px-4 py-20 sm:py-28 lg:px-12">
+        <div class="hero-copy max-w-4xl">
+          <div class="mono mb-5 flex items-center gap-3 text-xs tracking-[.16em] text-red-400"><span>PROJECT BREAKDOWN</span><span class="h-px w-16 bg-red-500/40"></span><span class="text-neutral-400">02 / 02</span></div>
+          <h1 class="text-5xl font-extrabold leading-[.98] tracking-[-.06em] text-[#f4ebe3] sm:text-7xl">DOKHMA</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl">Systems architecture and economy balancing for a tactical 3D wave-survival roguelite built around asymmetric archetypes and altar progression.</p>
+          <div class="mt-8 flex flex-wrap gap-2 mono text-[10px] uppercase tracking-wider text-neutral-300"><span class="rounded-full border border-[#57464b] bg-[#211c1f]/80 px-3 py-2">Systems design</span><span class="rounded-full border border-[#57464b] bg-[#211c1f]/80 px-3 py-2">Wave balancing</span><span class="rounded-full border border-[#57464b] bg-[#211c1f]/80 px-3 py-2">Roguelite economy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 lg:grid-cols-12 lg:px-12 lg:py-20">
+      <div class="reveal lg:col-span-8">
+        <p class="mono mb-3 text-xs tracking-wider text-red-400">01 // THE PROJECT</p>
+        <h2 class="text-3xl font-bold tracking-tight text-[#f4ebe3] sm:text-4xl">A wave-survival game shaped by trade-offs.</h2>
+        <p class="mt-5 max-w-3xl leading-relaxed text-neutral-400">DOKHMA is a tactical 3D roguelite structured around 12 escalating waves. Its progression combines four asymmetric archetypes, dual-weapon loadouts and sacrificial altar systems.</p>
+        <p class="mt-4 max-w-3xl leading-relaxed text-neutral-400">My work centred on the system relationships that shape a run: balancing archetypes and weapon combinations, and formulating mathematical curves for the altar economy and wave progression.</p>
+      </div>
+      <aside class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6 lg:col-span-4">
+        <p class="mono text-xs tracking-wider text-red-400">PROJECT DATA</p>
+        <dl class="mt-5 space-y-5 text-sm">
+          <div><dt class="text-neutral-500">Role</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Lead Systems Designer</dd></div>
+          <div><dt class="text-neutral-500">Context</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Degree Final Project · UDIT</dd></div>
+          <div><dt class="text-neutral-500">Status</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Completed · 2026</dd></div>
+          <div><dt class="text-neutral-500">Scope</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">12 waves · 4 archetypes · dual weapons</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 pb-16 lg:px-12 lg:pb-20">
+      <figure class="image-frame reveal aspect-video rounded-2xl border border-[#40363a]" data-image-frame>
+        <img src="./assets/img/covers/istockphoto-1809658540-612x612.jpg" alt="Placeholder screenshot for DOKHMA; final game capture will replace it" class="h-full w-full object-cover" loading="lazy" decoding="async">
+        <figcaption class="absolute inset-x-4 top-4 z-10 flex justify-between gap-3 mono text-[9px] tracking-wider text-white drop-shadow-lg sm:text-xs"><span>PLACEHOLDER IMAGE</span><span>DOKHMA / SYSTEMS</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="border-y border-[#332b2f] bg-[#1c181b]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 lg:px-12 lg:py-20">
+        <div class="reveal mb-10"><p class="mono text-xs tracking-wider text-red-400">02 // SYSTEMS BREAKDOWN</p><h2 class="mt-2 text-3xl font-bold tracking-tight text-[#f4ebe3]">Balancing progression and player choice.</h2></div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><span class="mono text-xs text-red-400">A / PROGRESSION</span><h3 class="mt-4 text-xl font-bold text-[#f4ebe3]">12 escalating waves</h3><p class="mt-3 text-sm leading-relaxed text-neutral-400">Progression curves and wave economies were designed and iterated to support a readable increase in challenge over a complete run.</p></article>
+          <article class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><span class="mono text-xs text-red-400">B / ROSTER</span><h3 class="mt-4 text-xl font-bold text-[#f4ebe3]">Four asymmetric archetypes</h3><p class="mt-3 text-sm leading-relaxed text-neutral-400">Archetype tuning addressed the different strengths of each character while accounting for strict dual-weapon loadouts.</p></article>
+          <article class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><span class="mono text-xs text-red-400">C / ECONOMY</span><h3 class="mt-4 text-xl font-bold text-[#f4ebe3]">Sacrificial altar curves</h3><p class="mt-3 text-sm leading-relaxed text-neutral-400">Mathematical curves framed the altar economy and its place within the wave-by-wave progression structure.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-[1440px] gap-10 px-4 py-16 lg:grid-cols-2 lg:px-12 lg:py-20">
+      <div class="reveal"><p class="mono text-xs tracking-wider text-red-400">03 // ITERATION</p><h2 class="mt-2 text-2xl font-bold text-[#f4ebe3]">Playtest, measure, adjust.</h2><p class="mt-4 leading-relaxed text-neutral-400">Balance work was supported by design documentation, spreadsheets and weapon telemetry. Internal playtests informed successive iterations across the 12-wave structure.</p></div>
+      <div class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><p class="mono text-xs tracking-wider text-red-400">DESIGN DELIVERABLES</p><ul class="mt-5 space-y-3 text-sm text-neutral-300"><li class="flex gap-3"><span class="text-red-400">↗</span><span>Balance spreadsheets and mathematical curves</span></li><li class="flex gap-3"><span class="text-red-400">↗</span><span>Weapon telemetry and playtest iteration</span></li><li class="flex gap-3"><span class="text-red-400">↗</span><span>Systems documentation for wave progression</span></li></ul></div>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 pb-16 lg:px-12 lg:pb-20">
+      <div class="reveal flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#40363a] bg-[#211c1f] p-7 sm:flex-row sm:items-center sm:p-10">
+        <div><p class="mono text-xs tracking-wider text-red-400">KEEP EXPLORING</p><h2 class="mt-2 text-2xl font-bold text-[#f4ebe3]">See the movement prototype.</h2><p class="mt-2 text-sm text-neutral-400">M-30 Flooded explores physical kayak navigation and a GIS-to-collider workflow.</p></div>
+        <a href="m30-canoe.html" class="action-link inline-flex shrink-0 items-center gap-3 rounded-full bg-red-400 px-5 py-3 text-sm font-bold text-black hover:bg-red-300">Open M-30 Flooded <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#40363a] bg-[#171416]">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-8 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between lg:px-12"><a href="index.html" class="action-link font-semibold text-[#f4ebe3] hover:text-red-300">← Back to Ignacio’s portfolio</a><span class="mono">DOKHMA // CASE STUDY</span></div>
+  </footer>
+  <script>
+    document.querySelectorAll('[data-image-frame] img').forEach(image => {
+      const frame = image.closest('[data-image-frame]');
+      const done = () => frame.classList.add('is-ready');
+      image.addEventListener('load', done, { once: true });
+      image.addEventListener('error', done, { once: true });
+      if (image.complete) done();
+    });
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('reveal-ready');
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    } else document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+  </script>
+<script id="language-script">
+(() => {
+  // Each pair contains the English and Spanish versions of a visible phrase.
+  const phrases = [
+    ["TECHNICAL & SYSTEMS GAME DESIGN", "DISEÑO TÉCNICO Y DE SISTEMAS"],
+    ["PROJECT_ID: M30_FLOODED", "ID_PROYECTO: M30_FLOODED"], ["PROJECT_ID: DOKHMA", "ID_PROYECTO: DOKHMA"],
+    ["01.About", "01.Perfil"], ["02.Work", "02.Proyectos"],
+    ["03.Milestones", "03.Hitos"], ["04.Archive", "04.Archivo"],
+    ["DESIGNING GAMES WITH A LITTLE ATTITUDE", "DISEÑANDO JUEGOS CON ACTITUD"],
+    ["Designing game systems, numerical curves, and tactile mechanics.", "Diseño sistemas de juego, curvas numéricas y mecánicas táctiles."],
+    ["I connect mathematical economy balancing with physical game feel in <span class=\"text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4\">Unity 6 (C#)</span>.", "Conecto el balance matemático de economías con las sensaciones físicas de juego en <span class=\"text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4\">Unity 6 (C#)</span>."],
+    ["FEATURED:", "DESTACADOS:"], ["01.DOKHMA", "01.DOKHMA"], ["02.M30_CANOE", "02.M30_CANOA"], ["03.SYSTEMS", "03.SISTEMAS"],
+    ["ABOUT ME & PHILOSOPHY", "SOBRE MÍ Y MI FILOSOFÍA"],
+    ["Bridging design rules and playable feel.", "Conectando reglas de diseño y sensaciones de juego."],
+    ["Graduado en Diseño y Desarrollo de Videojuegos por <strong class=\"text-[#f4ebe3]\">UDIT</strong>. Mi trabajo se sitúa entre la concepción de reglas lógicas y su implementación en motor: valido cada decisión mediante prototipos rápidos en <strong class=\"text-[#f4ebe3]\">Unity (C#)</strong>.", "Graduate in Game Design and Development at <strong class=\"text-[#f4ebe3]\">UDIT</strong>. My work bridges the design of logical rules and their implementation in an engine. I validate decisions through rapid prototypes in <strong class=\"text-[#f4ebe3]\">Unity (C#)</strong>."],
+    ["En mi TFG (<strong class=\"text-neutral-200\">DOKHMA</strong>) lideré el balanceo de sistemas de combate asimétrico, diseñando economías de oleadas e iterando con telemetría. Actualmente desarrollo el prototipo de navegación física de <strong class=\"text-neutral-200\">M-30 Flooded</strong>, explorando inercias de paleo alterno y la conversión de entornos reales en mallas de colisión jugables.", "For my final degree project (<strong class=\"text-neutral-200\">DOKHMA</strong>) I led the balancing of asymmetric combat systems, designing wave economies and iterating with telemetry. I am currently developing the physical navigation prototype <strong class=\"text-neutral-200\">M-30 Flooded</strong>, exploring alternating paddle inertia and converting real environments into playable collision meshes."],
+    ["Core focus", "Especialidad"], ["Systems & Prototyping", "Sistemas y prototipado"], ["Engine", "Motor"], ["Target roles", "Puestos objetivo"], ["Tech Design / QA", "Diseño técnico / QA"],
+    ["SELECTED WORKS", "TRABAJOS SELECCIONADOS"], ["Featured Case Studies", "Estudios de caso destacados"],
+    ["STATUS: PROTOTYPE // ACTIVE", "ESTADO: PROTOTIPO // ACTIVO"], ["STATUS: COMPLETED // TFG 2026", "ESTADO: COMPLETADO // TFG 2026"],
+    ["Rigidbody Torques", "Torsión de cuerpos rígidos"], ["Blender GIS Pipeline", "Flujo SIG en Blender"], ["Systems Design", "Diseño de sistemas"], ["Wave Balancing", "Balance de oleadas"], ["Roguelite Economy", "Economía roguelite"],
+    ["Physics navigation prototype exploring urban kayak torque, alternating paddle input, hydrodynamic drag and a real-world GIS-to-collider workflow.", "Prototipo de navegación física que explora el giro de un kayak urbano, el paleo alterno, la resistencia hidrodinámica y la conversión de datos SIG en colisiones."],
+    ["Systems architecture and economy balancing for a tactical 3D wave roguelite. Formulated mathematical curves for sacrificial altars, asymmetric 4-archetype tuning and strict dual-weapon loadouts across 12 escalating waves.", "Arquitectura de sistemas y balance de economía para un roguelite táctico 3D por oleadas. Diseñé curvas matemáticas para altares de sacrificio y ajusté cuatro arquetipos asimétricos con dos armas a lo largo de 12 oleadas."],
+    ["ROLE: TECH & GAMEPLAY DESIGNER", "ROL: DISEÑADOR TÉCNICO Y DE GAMEPLAY"], ["ROLE: LEAD SYSTEMS DESIGNER", "ROL: RESPONSABLE DE SISTEMAS"], ["Open breakdown", "Ver estudio de caso"],
+    ["RECORD ARCHIVE", "ARCHIVO DE HITOS"], ["Milestones & Jams", "Hitos y jams"], ["Academic evaluation", "Evaluación académica"], ["Degree Final Project (TFG)", "Trabajo de fin de grado (TFG)"],
+    ["Authored systems documentation, balance spreadsheets and weapon telemetry for DOKHMA. Managed internal playtest iterations across a 12-wave progression structure.", "Redacté documentación de sistemas, hojas de balance y telemetría de armas para DOKHMA. Gestioné las iteraciones de pruebas internas en una progresión de 12 oleadas."],
+    ["Game jam sprint", "Sprint de game jam"], ["48-hour sprint · 2025", "Sprint de 48 horas · 2025"], ["Mechanics Prototype Jam", "Jam de prototipos de mecánicas"],
+    ["Designed player movement feedback, screen-shake curves and physical kinetic responses within a strict 48-hour development constraint.", "Diseñé la respuesta del movimiento, curvas de vibración de cámara y respuestas físicas durante un desarrollo de 48 horas."],
+    ["BUILD REPOSITORY", "REPOSITORIO DE BUILDS"], ["Playable Archive", "Archivo jugable"], ["Playable", "Jugable"], ["Prototype", "Prototipo"], ["Sprint", "Sprint"],
+    ["3D wave-survival roguelite with 4 asymmetric archetypes and sacrificial altar progression.", "Roguelite 3D de supervivencia por oleadas con cuatro arquetipos asimétricos y progresión mediante altares de sacrificio."],
+    ["Physics navigation prototype exploring urban kayak torque and hydrodynamic drag models.", "Prototipo de navegación física que explora el giro de un kayak urbano y modelos de resistencia hidrodinámica."],
+    ["Rapid Experiment", "Experimento rápido"], ["Fast gameplay mechanic experiment testing player responsiveness and kinetic inertia curves.", "Experimento de mecánicas que evalúa la respuesta del jugador y las curvas de inercia cinética."],
+    ["LEAD SYSTEMS", "SISTEMAS"], ["TECH DESIGN", "DISEÑO TÉCNICO"], ["MECHANICS", "MECÁNICAS"], ["Devlog →", "Diario de desarrollo →"], ["Play →", "Jugar →"],
+    ["COMMS CHANNELS", "CONTACTO"], ["Open to Technical & Systems Roles.", "Disponible para puestos de diseño técnico y de sistemas."],
+    ["Available for Junior / Technical Game Designer and QA Tester positions. Reach out for design specs, balancing sheets or playable builds.", "Busco puestos de diseño de videojuegos júnior, diseño técnico y QA. Escríbeme para consultar documentos de diseño, hojas de balance o versiones jugables."],
+    ["TECHNICAL & SYSTEMS GAME DESIGN", "DISEÑO TÉCNICO Y DE SISTEMAS"],
+    ["← All projects", "← Todos los proyectos"], ["PROJECT BREAKDOWN", "ESTUDIO DE CASO"], ["Physics navigation", "Navegación física"], ["GIS → collider pipeline", "Flujo SIG → colisiones"],
+    ["A physical navigation prototype exploring how alternating paddle input, kayak torque and hydrodynamic drag shape movement through an urban environment.", "Un prototipo de navegación física que explora cómo el paleo alterno, el giro del kayak y la resistencia hidrodinámica determinan el movimiento en un entorno urbano."],
+    ["01 // THE PROJECT", "01 // EL PROYECTO"], ["Making water navigation feel physical.", "Una navegación acuática con sensación física."],
+    ["M-30 Flooded is an active prototype focused on the relationship between player input and a kayak’s movement. The design work centres on alternating paddle strokes, rotational response and drag, so steering is expressed through momentum and timing.", "M-30 Flooded es un prototipo centrado en la relación entre las acciones del jugador y el movimiento del kayak. El diseño explora el paleo alterno, la rotación y la resistencia para que el control dependa del impulso y del ritmo."],
+    ["The project also explores turning real-world surroundings into a playable space through a GIS-to-Blender workflow and collider setup in Unity.", "El proyecto también explora cómo convertir entornos reales en espacios jugables mediante un flujo de SIG a Blender y la configuración de colisiones en Unity."],
+    ["PROJECT DATA", "DATOS DEL PROYECTO"], ["Role", "Rol"], ["Technical & Gameplay Designer", "Diseñador técnico y de gameplay"], ["Status", "Estado"], ["Prototype in development", "Prototipo en desarrollo"], ["Focus", "Enfoque"], ["Movement physics · environment pipeline", "Física del movimiento · flujo de entornos"],
+    ["02 // DESIGN FOCUS", "02 // DISEÑO"], ["Three connected systems.", "Tres sistemas conectados."], ["A / INPUT", "A / ENTRADA"], ["B / RESPONSE", "B / RESPUESTA"], ["C / SPACE", "C / ESPACIO"],
+    ["Alternating paddle strokes", "Paladas alternas"], ["The prototype investigates how left and right paddle inputs can communicate rhythm, direction and forward movement.", "El prototipo estudia cómo las entradas de paleo izquierdo y derecho comunican ritmo, dirección y avance."],
+    ["Torque and drag", "Giro y resistencia"], ["Rigidbody torques and hydrodynamic drag form the core handling questions, connecting input to rotation and momentum.", "Los momentos de torsión y la resistencia hidrodinámica conectan las entradas con la rotación y el impulso."],
+    ["Real-world environment", "Entorno real"], ["A GIS-to-Blender workflow is used to explore how real surroundings can become navigable geometry and colliders.", "Un flujo de SIG a Blender explora cómo convertir entornos reales en geometría navegable y colisiones."],
+    ["KEEP EXPLORING", "SIGUE EXPLORANDO"], ["See the systems case study.", "Consulta el estudio de sistemas."], ["DOKHMA focuses on wave progression, archetype balance and roguelite economy.", "DOKHMA se centra en la progresión de oleadas, el balance de arquetipos y la economía roguelite."], ["Open DOKHMA", "Ver DOKHMA"],
+    ["Systems design", "Diseño de sistemas"], ["Wave balancing", "Balance de oleadas"], ["Roguelite economy", "Economía roguelite"],
+    ["Systems architecture and economy balancing for a tactical 3D wave-survival roguelite built around asymmetric archetypes and altar progression.", "Arquitectura de sistemas y balance económico para un roguelite táctico 3D de supervivencia por oleadas, con arquetipos asimétricos y progresión mediante altares."],
+    ["A wave-survival game shaped by trade-offs.", "Un juego de supervivencia por oleadas basado en decisiones."],
+    ["DOKHMA is a tactical 3D roguelite structured around 12 escalating waves. Its progression combines four asymmetric archetypes, dual-weapon loadouts and sacrificial altar systems.", "DOKHMA es un roguelite táctico 3D de 12 oleadas de dificultad creciente. Su progresión combina cuatro arquetipos asimétricos, dos armas y altares de sacrificio."],
+    ["My work centred on the system relationships that shape a run: balancing archetypes and weapon combinations, and formulating mathematical curves for the altar economy and wave progression.", "Mi trabajo se centró en las relaciones entre sistemas durante una partida, equilibrando arquetipos y combinaciones de armas y formulando curvas matemáticas para la economía de altares y la progresión."],
+    ["Lead Systems Designer", "Responsable de diseño de sistemas"], ["Context", "Contexto"], ["Degree Final Project · UDIT", "Trabajo de fin de grado · UDIT"], ["Completed · 2026", "Completado · 2026"], ["Scope", "Alcance"], ["12 waves · 4 archetypes · dual weapons", "12 oleadas · 4 arquetipos · dos armas"],
+    ["02 // SYSTEMS BREAKDOWN", "02 // ANÁLISIS DE SISTEMAS"], ["Balancing progression and player choice.", "Equilibrando la progresión y las decisiones."], ["A / PROGRESSION", "A / PROGRESIÓN"], ["B / ROSTER", "B / ARQUETIPOS"], ["C / ECONOMY", "C / ECONOMÍA"],
+    ["12 escalating waves", "12 oleadas de dificultad creciente"], ["Progression curves and wave economies were designed and iterated to support a readable increase in challenge over a complete run.", "Diseñé e iteré curvas de progresión y economías de oleadas para conseguir un aumento claro del reto durante una partida."],
+    ["Four asymmetric archetypes", "Cuatro arquetipos asimétricos"], ["Archetype tuning addressed the different strengths of each character while accounting for strict dual-weapon loadouts.", "El ajuste de arquetipos tuvo en cuenta las fortalezas de cada personaje y sus combinaciones de dos armas."],
+    ["Sacrificial altar curves", "Curvas de altares de sacrificio"], ["Mathematical curves framed the altar economy and its place within the wave-by-wave progression structure.", "Las curvas matemáticas definieron la economía de altares y su papel en la progresión por oleadas."],
+    ["03 // ITERATION", "03 // ITERACIÓN"], ["Playtest, measure, adjust.", "Probar, medir y ajustar."],
+    ["Balance work was supported by design documentation, spreadsheets and weapon telemetry. Internal playtests informed successive iterations across the 12-wave structure.", "El balance se apoyó en documentación, hojas de cálculo y telemetría de armas. Las pruebas internas guiaron las iteraciones de las 12 oleadas."],
+    ["DESIGN DELIVERABLES", "ENTREGABLES DE DISEÑO"], ["Balance spreadsheets and mathematical curves", "Hojas de balance y curvas matemáticas"], ["Weapon telemetry and playtest iteration", "Telemetría de armas e iteración de pruebas"], ["Systems documentation for wave progression", "Documentación de sistemas de progresión"],
+    ["See the movement prototype.", "Consulta el prototipo de movimiento."], ["M-30 Flooded explores physical kayak navigation and a GIS-to-collider workflow.", "M-30 Flooded explora la navegación física en kayak y un flujo de SIG a colisiones."], ["Open M-30 Flooded", "Ver M-30 Flooded"],
+    ["← Back to Ignacio’s portfolio", "← Volver al portfolio de Ignacio"], ["M-30 FLOODED // CASE STUDY", "M-30 FLOODED // ESTUDIO DE CASO"], ["DOKHMA // CASE STUDY", "DOKHMA // ESTUDIO DE CASO"],
+    ["PLACEHOLDER ART", "ARTE PROVISIONAL"], ["PLACEHOLDER IMAGE", "IMAGEN PROVISIONAL"], ["PLACEHOLDER", "PROVISIONAL"],
+    ["Playable", "Jugable"], ["PROTOTYPE", "PROTOTIPO"], ["SYSTEMS", "SISTEMAS"],
+    ["Sacrifice · survive · ascend", "Sacrifica · sobrevive · asciende"],
+    ["Urban water · physical navigation", "Agua urbana · navegación física"],
+    ["Kinetic response · rapid prototype", "Respuesta cinética · prototipo rápido"]
+  ];
+
+  const normalize = value => value.replace(/\s+/g, " ").trim();
+  const lookup = new Map();
+  for (const [en, es] of phrases) {
+    // HTML phrases are handled separately to preserve their formatting.
+    if (!en.includes("<")) {
+      lookup.set(normalize(en), { en, es });
+      lookup.set(normalize(es), { en, es });
+    }
+  }
+  const rich = phrases.filter(([en]) => en.includes("<")).map(([first, second]) =>
+    first.startsWith("I connect") ? [first, second] : [second, first]
+  );
+  const richElements = new Map();
+  document.querySelectorAll("main p").forEach(element => {
+    const text = normalize(element.textContent);
+    const pair = rich.find(([en, es]) => {
+      const start = value => normalize(value.replace(/<[^>]*>/g, "")).slice(0, 24);
+      return text.startsWith(start(en)) || text.startsWith(start(es));
+    });
+    if (pair) richElements.set(element, pair);
+  });
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest("script, style, [data-language-toggle]") || richElements.has(node.parentElement.closest("p"))) continue;
+    const pair = lookup.get(normalize(node.nodeValue));
+    if (pair) nodes.push({ node, pair, before: node.nodeValue.match(/^\s*/)[0], after: node.nodeValue.match(/\s*$/)[0] });
+  }
+  const attributes = [
+    ["Main navigation", "Navegación principal"],
+    ["Hero image controls", "Controles de imágenes destacadas"],
+    ["Show DOKHMA image", "Mostrar imagen de DOKHMA"],
+    ["Show M-30 Canoe image", "Mostrar imagen de M-30 Canoa"],
+    ["Show systems image", "Mostrar imagen de sistemas"],
+    ["Ignacio Lucena, inicio", "Ignacio Lucena, home"],
+    ["Ignacio Lucena — portfolio home", "Ignacio Lucena — inicio del portfolio"],
+    ["Placeholder screenshot for the M-30 Flooded project; final gameplay capture will replace it", "Captura provisional de M-30 Flooded; se sustituirá por una captura final"],
+    ["Placeholder screenshot for DOKHMA; final game capture will replace it", "Captura provisional de DOKHMA; se sustituirá por una captura final"],
+    ["Imagen placeholder de gameplay para M-30 Flooded", "Placeholder gameplay image for M-30 Flooded"],
+    ["Imagen placeholder de gameplay para DOKHMA", "Placeholder gameplay image for DOKHMA"],
+    ["Imagen placeholder de portada para DOKHMA", "Placeholder cover image for DOKHMA"],
+    ["Imagen placeholder de portada para M-30 Flooded", "Placeholder cover image for M-30 Flooded"],
+    ["Imagen placeholder de portada para Rapid Experiment", "Placeholder cover image for Rapid Experiment"],
+    ["Imagen placeholder de un videojuego; no es la foto de Ignacio", "Placeholder game image; this is not a photo of Ignacio"]
+  ];
+  const translatedAttributes = [];
+  for (const element of document.querySelectorAll("[aria-label], [alt]")) {
+    for (const attr of ["aria-label", "alt"]) {
+      const pair = attributes.find(values => values.includes(element.getAttribute(attr)));
+      if (pair) {
+        // The home link is Spanish in the source markup.
+        const values = pair[0] === "Ignacio Lucena, inicio" ? [pair[1], pair[0]] :
+          pair[0].startsWith("Imagen placeholder") ? [pair[1], pair[0]] : pair;
+        translatedAttributes.push({ element, attr, values });
+      }
+    }
+  }
+  const button = document.querySelector("[data-language-toggle]");
+  const originalTitle = document.title;
+  const readLanguage = () => {
+    try { return localStorage.getItem("portfolio-language") === "es" ? "es" : "en"; }
+    catch { return "en"; }
+  };
+  let language = readLanguage();
+  function render() {
+    const index = language === "es" ? 1 : 0;
+    document.documentElement.lang = language;
+    document.title = language === "en" ? originalTitle : originalTitle
+      .replace("Technical & Systems Game Designer", "Diseñador técnico y de sistemas")
+      .replace("Project Breakdown", "Estudio de caso")
+      .replace("Systems Design Breakdown", "Estudio de sistemas");
+    nodes.forEach(({ node, pair, before, after }) => { node.nodeValue = before + pair[language] + after; });
+    richElements.forEach((pair, element) => { element.innerHTML = pair[index]; });
+    translatedAttributes.forEach(({ element, attr, values }) => element.setAttribute(attr, values[index]));
+    if (button) {
+      button.dataset.language = language;
+      button.setAttribute("aria-label", language === "en" ? "Cambiar a español" : "Switch to English");
+      button.title = language === "en" ? "Español" : "English";
+    }
+  }
+  button?.addEventListener("click", () => {
+    language = language === "en" ? "es" : "en";
+    try { localStorage.setItem("portfolio-language", language); } catch {}
+    render();
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === "portfolio-language") { language = readLanguage(); render(); }
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
+\n\n===== m30-canoe.html =====\n<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#171416] text-neutral-300">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171416">
+  <meta name="description" content="M-30 Flooded — a physical navigation prototype by Ignacio Lucena, exploring kayak handling, alternating paddle input and real-world environment workflows.">
+  <title>M-30 Flooded — Project Breakdown | Ignacio Lucena</title>
+  <link rel="icon" type="image/png" href="./assets/img/devilnax-logo-crop.png">
+<style id="language-styles">
+.language-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  width: 5.25rem;
+  height: 2.6rem;
+  padding: 3px;
+  border: 1px solid #57464b;
+  border-radius: 999px;
+  background: #352b30;
+  box-shadow: inset 0 2px 5px #0005;
+  cursor: pointer;
+  isolation: isolate;
+  transition: background-color .25s, border-color .2s;
+}
+.language-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4ebe3;
+  box-shadow: 0 2px 6px #0006;
+  transition: transform .25s ease;
+}
+.language-toggle[data-language="es"] { background: #a9332b; border-color: #fa5144; }
+.language-toggle[data-language="es"]::before { transform: translateX(2.7rem); }
+.language-toggle .flag-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.language-toggle .flag-icon {
+  display: block;
+  width: 1.45rem;
+  height: .95rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #0003;
+}
+.language-toggle:hover, .language-toggle:focus-visible {
+  border-color: #fa5144;
+  outline: 2px solid #fa514466;
+  outline-offset: 3px;
+}
+.language-header-actions { display: flex; align-items: center; gap: .75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .language-toggle, .language-toggle::before { transition: none; }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-padding-top: 6rem; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'Space Mono', monospace; }
+    .brand-mark { display: block; width: 5.5rem; height: 5.5rem; flex: 0 0 auto; object-fit: contain; }
+    .hero-image { background:#272124; }
+    .hero-image img { display:block; width:100%; height:100%; object-fit:cover; }
+    .hero-copy > * { animation: enter .65s both; }
+    .hero-copy > *:nth-child(2) { animation-delay:.1s; }
+    .hero-copy > *:nth-child(3) { animation-delay:.2s; }
+    @keyframes enter { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .image-frame { position:relative; background:#282124; overflow:hidden; }
+    .image-frame::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.075) 45%,transparent 65%); background-size:220% 100%; animation:shimmer 1.5s linear infinite; }
+    .image-frame.is-ready::before { display:none; }
+    .image-frame img { opacity:0; transition:opacity .35s ease; }
+    .image-frame.is-ready img { opacity:1; }
+    @keyframes shimmer { to { background-position:-220% 0; } }
+    .reveal { transition:opacity .6s ease, transform .6s ease; }
+    .reveal-ready .reveal { opacity:0; transform:translateY(18px); }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    a:focus-visible { outline:2px solid #ff7668; outline-offset:4px; }
+    a,button { -webkit-tap-highlight-color:transparent; }
+    .action-link { transition:transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .action-link:hover { transform:translateY(-2px); }
+    @view-transition { navigation:auto; }
+    ::view-transition-old(root) { animation:page-out .18s ease both; }
+    ::view-transition-new(root) { animation:page-in .3s ease both; }
+    @keyframes page-out { to { opacity:0; transform:translateY(-5px); } }
+    @keyframes page-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:760px) { html { scroll-padding-top:5.5rem; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#171416] text-neutral-300 antialiased selection:bg-red-300 selection:text-black">
+  <header class="sticky top-0 z-50 border-b border-[#40363a] bg-[#171416]/90 backdrop-blur-md">
+    <div class="mx-auto flex min-h-24 max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 lg:px-12">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Ignacio Lucena — portfolio home">
+        <img class="brand-mark" src="./assets/img/devilnax-logo-crop.png" alt="" width="88" height="88">
+        <span class="text-xs leading-tight"><span class="block font-bold text-[#f4ebe3]">IGNACIO LUCENA</span><span class="mono mt-1 block text-[9px] tracking-wide text-neutral-500">TECHNICAL &amp; SYSTEMS GAME DESIGN</span></span>
+      </a>
+      <div class="language-header-actions"><a href="index.html#projects" class="action-link rounded-full border border-[#57464b] bg-[#2b2428] px-4 py-2 text-xs font-semibold text-[#f4ebe3] hover:border-red-400 hover:text-red-300">← All projects</a><button type="button" class="language-toggle" data-language-toggle data-language="en" aria-label="Switch to Spanish">
+          <span class="flag-option flag-en" aria-hidden="true"><svg class="flag-icon" viewBox="0 0 30 18"><path fill="#24447b" d="M0 0h30v18H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cf2938" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="7" d="M15 0v18M0 9h30"/><path stroke="#cf2938" stroke-width="4" d="M15 0v18M0 9h30"/></svg></span>
+          <span class="flag-option flag-es" aria-hidden="true"><svg class="flag-icon" viewBox="0 0 30 18"><path fill="#aa151b" d="M0 0h30v18H0z"/><path fill="#f1bf00" d="M0 4.5h30v9H0z"/><path fill="#aa151b" d="M8 7h3v3l-1.5 1L8 10z"/></svg></span>
+        </button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="relative isolate overflow-hidden border-b border-[#40363a]">
+      <div class="absolute inset-0 -z-10 opacity-45">
+        <img src="./assets/img/covers/2026317942752_1.jpg" alt="" class="h-full w-full object-cover" fetchpriority="high" decoding="async">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#171416] via-[#171416]/85 to-[#171416]/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#171416] via-transparent to-[#171416]/45"></div>
+      </div>
+      <div class="mx-auto max-w-[1440px] px-4 py-20 sm:py-28 lg:px-12">
+        <div class="hero-copy max-w-4xl">
+          <div class="mono mb-5 flex items-center gap-3 text-xs tracking-[.16em] text-red-400"><span>PROJECT BREAKDOWN</span><span class="h-px w-16 bg-red-500/40"></span><span class="text-neutral-400">01 / 02</span></div>
+          <h1 class="text-5xl font-extrabold leading-[.98] tracking-[-.06em] text-[#f4ebe3] sm:text-7xl">M-30<br><span class="text-red-400">Flooded</span></h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300 sm:text-xl">A physical navigation prototype exploring how alternating paddle input, kayak torque and hydrodynamic drag shape movement through an urban environment.</p>
+          <div class="mt-8 flex flex-wrap gap-2 mono text-[10px] uppercase tracking-wider text-neutral-300"><span class="rounded-full border border-[#57464b] bg-[#211c1f]/80 px-3 py-2">Unity 6 LTS</span><span class="rounded-full border border-[#57464b] bg-[#211c1f]/80 px-3 py-2">Physics navigation</span><span class="rounded-full border border-[#57464b] bg-[#211c1f]/80 px-3 py-2">GIS → collider pipeline</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 lg:grid-cols-12 lg:px-12 lg:py-20">
+      <div class="reveal lg:col-span-8">
+        <p class="mono mb-3 text-xs tracking-wider text-red-400">01 // THE PROJECT</p>
+        <h2 class="text-3xl font-bold tracking-tight text-[#f4ebe3] sm:text-4xl">Making water navigation feel physical.</h2>
+        <p class="mt-5 max-w-3xl leading-relaxed text-neutral-400">M-30 Flooded is an active prototype focused on the relationship between player input and a kayak’s movement. The design work centres on alternating paddle strokes, rotational response and drag, so steering is expressed through momentum and timing.</p>
+        <p class="mt-4 max-w-3xl leading-relaxed text-neutral-400">The project also explores turning real-world surroundings into a playable space through a GIS-to-Blender workflow and collider setup in Unity.</p>
+      </div>
+      <aside class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6 lg:col-span-4">
+        <p class="mono text-xs tracking-wider text-red-400">PROJECT DATA</p>
+        <dl class="mt-5 space-y-5 text-sm">
+          <div><dt class="text-neutral-500">Role</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Technical &amp; Gameplay Designer</dd></div>
+          <div><dt class="text-neutral-500">Status</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Prototype in development</dd></div>
+          <div><dt class="text-neutral-500">Engine</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Unity 6 LTS</dd></div>
+          <div><dt class="text-neutral-500">Focus</dt><dd class="mt-1 font-semibold text-[#f4ebe3]">Movement physics · environment pipeline</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 pb-16 lg:px-12 lg:pb-20">
+      <figure class="image-frame reveal aspect-video rounded-2xl border border-[#40363a]" data-image-frame>
+        <img src="./assets/img/covers/2026317942752_1.jpg" alt="Placeholder screenshot for the M-30 Flooded project; final gameplay capture will replace it" class="h-full w-full object-cover" loading="lazy" decoding="async">
+        <figcaption class="absolute inset-x-4 top-4 z-10 flex justify-between gap-3 mono text-[9px] tracking-wider text-white drop-shadow-lg sm:text-xs"><span>PLACEHOLDER IMAGE</span><span>M-30 FLOODED / PROTOTYPE</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="border-y border-[#332b2f] bg-[#1c181b]">
+      <div class="mx-auto max-w-[1440px] px-4 py-16 lg:px-12 lg:py-20">
+        <div class="reveal mb-10"><p class="mono text-xs tracking-wider text-red-400">02 // DESIGN FOCUS</p><h2 class="mt-2 text-3xl font-bold tracking-tight text-[#f4ebe3]">Three connected systems.</h2></div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><span class="mono text-xs text-red-400">A / INPUT</span><h3 class="mt-4 text-xl font-bold text-[#f4ebe3]">Alternating paddle strokes</h3><p class="mt-3 text-sm leading-relaxed text-neutral-400">The prototype investigates how left and right paddle inputs can communicate rhythm, direction and forward movement.</p></article>
+          <article class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><span class="mono text-xs text-red-400">B / RESPONSE</span><h3 class="mt-4 text-xl font-bold text-[#f4ebe3]">Torque and drag</h3><p class="mt-3 text-sm leading-relaxed text-neutral-400">Rigidbody torques and hydrodynamic drag form the core handling questions, connecting input to rotation and momentum.</p></article>
+          <article class="reveal rounded-2xl border border-[#40363a] bg-[#211c1f] p-6"><span class="mono text-xs text-red-400">C / SPACE</span><h3 class="mt-4 text-xl font-bold text-[#f4ebe3]">Real-world environment</h3><p class="mt-3 text-sm leading-relaxed text-neutral-400">A GIS-to-Blender workflow is used to explore how real surroundings can become navigable geometry and colliders.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1440px] px-4 py-16 lg:px-12 lg:py-20">
+      <div class="reveal flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#40363a] bg-[#211c1f] p-7 sm:flex-row sm:items-center sm:p-10">
+        <div><p class="mono text-xs tracking-wider text-red-400">KEEP EXPLORING</p><h2 class="mt-2 text-2xl font-bold text-[#f4ebe3]">See the systems case study.</h2><p class="mt-2 text-sm text-neutral-400">DOKHMA focuses on wave progression, archetype balance and roguelite economy.</p></div>
+        <a href="dokhma.html" class="action-link inline-flex shrink-0 items-center gap-3 rounded-full bg-red-400 px-5 py-3 text-sm font-bold text-black hover:bg-red-300">Open DOKHMA <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#40363a] bg-[#171416]">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-8 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between lg:px-12"><a href="index.html" class="action-link font-semibold text-[#f4ebe3] hover:text-red-300">← Back to Ignacio’s portfolio</a><span class="mono">M-30 FLOODED // CASE STUDY</span></div>
+  </footer>
+  <script>
+    document.querySelectorAll('[data-image-frame] img').forEach(image => {
+      const frame = image.closest('[data-image-frame]');
+      const done = () => frame.classList.add('is-ready');
+      image.addEventListener('load', done, { once: true });
+      image.addEventListener('error', done, { once: true });
+      if (image.complete) done();
+    });
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('reveal-ready');
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    } else document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+  </script>
+<script id="language-script">
+(() => {
+  // Each pair contains the English and Spanish versions of a visible phrase.
+  const phrases = [
+    ["TECHNICAL & SYSTEMS GAME DESIGN", "DISEÑO TÉCNICO Y DE SISTEMAS"],
+    ["PROJECT_ID: M30_FLOODED", "ID_PROYECTO: M30_FLOODED"], ["PROJECT_ID: DOKHMA", "ID_PROYECTO: DOKHMA"],
+    ["01.About", "01.Perfil"], ["02.Work", "02.Proyectos"],
+    ["03.Milestones", "03.Hitos"], ["04.Archive", "04.Archivo"],
+    ["DESIGNING GAMES WITH A LITTLE ATTITUDE", "DISEÑANDO JUEGOS CON ACTITUD"],
+    ["Designing game systems, numerical curves, and tactile mechanics.", "Diseño sistemas de juego, curvas numéricas y mecánicas táctiles."],
+    ["I connect mathematical economy balancing with physical game feel in <span class=\"text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4\">Unity 6 (C#)</span>.", "Conecto el balance matemático de economías con las sensaciones físicas de juego en <span class=\"text-[#f4ebe3] font-semibold underline decoration-neutral-600 underline-offset-4\">Unity 6 (C#)</span>."],
+    ["FEATURED:", "DESTACADOS:"], ["01.DOKHMA", "01.DOKHMA"], ["02.M30_CANOE", "02.M30_CANOA"], ["03.SYSTEMS", "03.SISTEMAS"],
+    ["ABOUT ME & PHILOSOPHY", "SOBRE MÍ Y MI FILOSOFÍA"],
+    ["Bridging design rules and playable feel.", "Conectando reglas de diseño y sensaciones de juego."],
+    ["Graduado en Diseño y Desarrollo de Videojuegos por <strong class=\"text-[#f4ebe3]\">UDIT</strong>. Mi trabajo se sitúa entre la concepción de reglas lógicas y su implementación en motor: valido cada decisión mediante prototipos rápidos en <strong class=\"text-[#f4ebe3]\">Unity (C#)</strong>.", "Graduate in Game Design and Development at <strong class=\"text-[#f4ebe3]\">UDIT</strong>. My work bridges the design of logical rules and their implementation in an engine. I validate decisions through rapid prototypes in <strong class=\"text-[#f4ebe3]\">Unity (C#)</strong>."],
+    ["En mi TFG (<strong class=\"text-neutral-200\">DOKHMA</strong>) lideré el balanceo de sistemas de combate asimétrico, diseñando economías de oleadas e iterando con telemetría. Actualmente desarrollo el prototipo de navegación física de <strong class=\"text-neutral-200\">M-30 Flooded</strong>, explorando inercias de paleo alterno y la conversión de entornos reales en mallas de colisión jugables.", "For my final degree project (<strong class=\"text-neutral-200\">DOKHMA</strong>) I led the balancing of asymmetric combat systems, designing wave economies and iterating with telemetry. I am currently developing the physical navigation prototype <strong class=\"text-neutral-200\">M-30 Flooded</strong>, exploring alternating paddle inertia and converting real environments into playable collision meshes."],
+    ["Core focus", "Especialidad"], ["Systems & Prototyping", "Sistemas y prototipado"], ["Engine", "Motor"], ["Target roles", "Puestos objetivo"], ["Tech Design / QA", "Diseño técnico / QA"],
+    ["SELECTED WORKS", "TRABAJOS SELECCIONADOS"], ["Featured Case Studies", "Estudios de caso destacados"],
+    ["STATUS: PROTOTYPE // ACTIVE", "ESTADO: PROTOTIPO // ACTIVO"], ["STATUS: COMPLETED // TFG 2026", "ESTADO: COMPLETADO // TFG 2026"],
+    ["Rigidbody Torques", "Torsión de cuerpos rígidos"], ["Blender GIS Pipeline", "Flujo SIG en Blender"], ["Systems Design", "Diseño de sistemas"], ["Wave Balancing", "Balance de oleadas"], ["Roguelite Economy", "Economía roguelite"],
+    ["Physics navigation prototype exploring urban kayak torque, alternating paddle input, hydrodynamic drag and a real-world GIS-to-collider workflow.", "Prototipo de navegación física que explora el giro de un kayak urbano, el paleo alterno, la resistencia hidrodinámica y la conversión de datos SIG en colisiones."],
+    ["Systems architecture and economy balancing for a tactical 3D wave roguelite. Formulated mathematical curves for sacrificial altars, asymmetric 4-archetype tuning and strict dual-weapon loadouts across 12 escalating waves.", "Arquitectura de sistemas y balance de economía para un roguelite táctico 3D por oleadas. Diseñé curvas matemáticas para altares de sacrificio y ajusté cuatro arquetipos asimétricos con dos armas a lo largo de 12 oleadas."],
+    ["ROLE: TECH & GAMEPLAY DESIGNER", "ROL: DISEÑADOR TÉCNICO Y DE GAMEPLAY"], ["ROLE: LEAD SYSTEMS DESIGNER", "ROL: RESPONSABLE DE SISTEMAS"], ["Open breakdown", "Ver estudio de caso"],
+    ["RECORD ARCHIVE", "ARCHIVO DE HITOS"], ["Milestones & Jams", "Hitos y jams"], ["Academic evaluation", "Evaluación académica"], ["Degree Final Project (TFG)", "Trabajo de fin de grado (TFG)"],
+    ["Authored systems documentation, balance spreadsheets and weapon telemetry for DOKHMA. Managed internal playtest iterations across a 12-wave progression structure.", "Redacté documentación de sistemas, hojas de balance y telemetría de armas para DOKHMA. Gestioné las iteraciones de pruebas internas en una progresión de 12 oleadas."],
+    ["Game jam sprint", "Sprint de game jam"], ["48-hour sprint · 2025", "Sprint de 48 horas · 2025"], ["Mechanics Prototype Jam", "Jam de prototipos de mecánicas"],
+    ["Designed player movement feedback, screen-shake curves and physical kinetic responses within a strict 48-hour development constraint.", "Diseñé la respuesta del movimiento, curvas de vibración de cámara y respuestas físicas durante un desarrollo de 48 horas."],
+    ["BUILD REPOSITORY", "REPOSITORIO DE BUILDS"], ["Playable Archive", "Archivo jugable"], ["Playable", "Jugable"], ["Prototype", "Prototipo"], ["Sprint", "Sprint"],
+    ["3D wave-survival roguelite with 4 asymmetric archetypes and sacrificial altar progression.", "Roguelite 3D de supervivencia por oleadas con cuatro arquetipos asimétricos y progresión mediante altares de sacrificio."],
+    ["Physics navigation prototype exploring urban kayak torque and hydrodynamic drag models.", "Prototipo de navegación física que explora el giro de un kayak urbano y modelos de resistencia hidrodinámica."],
+    ["Rapid Experiment", "Experimento rápido"], ["Fast gameplay mechanic experiment testing player responsiveness and kinetic inertia curves.", "Experimento de mecánicas que evalúa la respuesta del jugador y las curvas de inercia cinética."],
+    ["LEAD SYSTEMS", "SISTEMAS"], ["TECH DESIGN", "DISEÑO TÉCNICO"], ["MECHANICS", "MECÁNICAS"], ["Devlog →", "Diario de desarrollo →"], ["Play →", "Jugar →"],
+    ["COMMS CHANNELS", "CONTACTO"], ["Open to Technical & Systems Roles.", "Disponible para puestos de diseño técnico y de sistemas."],
+    ["Available for Junior / Technical Game Designer and QA Tester positions. Reach out for design specs, balancing sheets or playable builds.", "Busco puestos de diseño de videojuegos júnior, diseño técnico y QA. Escríbeme para consultar documentos de diseño, hojas de balance o versiones jugables."],
+    ["TECHNICAL & SYSTEMS GAME DESIGN", "DISEÑO TÉCNICO Y DE SISTEMAS"],
+    ["← All projects", "← Todos los proyectos"], ["PROJECT BREAKDOWN", "ESTUDIO DE CASO"], ["Physics navigation", "Navegación física"], ["GIS → collider pipeline", "Flujo SIG → colisiones"],
+    ["A physical navigation prototype exploring how alternating paddle input, kayak torque and hydrodynamic drag shape movement through an urban environment.", "Un prototipo de navegación física que explora cómo el paleo alterno, el giro del kayak y la resistencia hidrodinámica determinan el movimiento en un entorno urbano."],
+    ["01 // THE PROJECT", "01 // EL PROYECTO"], ["Making water navigation feel physical.", "Una navegación acuática con sensación física."],
+    ["M-30 Flooded is an active prototype focused on the relationship between player input and a kayak’s movement. The design work centres on alternating paddle strokes, rotational response and drag, so steering is expressed through momentum and timing.", "M-30 Flooded es un prototipo centrado en la relación entre las acciones del jugador y el movimiento del kayak. El diseño explora el paleo alterno, la rotación y la resistencia para que el control dependa del impulso y del ritmo."],
+    ["The project also explores turning real-world surroundings into a playable space through a GIS-to-Blender workflow and collider setup in Unity.", "El proyecto también explora cómo convertir entornos reales en espacios jugables mediante un flujo de SIG a Blender y la configuración de colisiones en Unity."],
+    ["PROJECT DATA", "DATOS DEL PROYECTO"], ["Role", "Rol"], ["Technical & Gameplay Designer", "Diseñador técnico y de gameplay"], ["Status", "Estado"], ["Prototype in development", "Prototipo en desarrollo"], ["Focus", "Enfoque"], ["Movement physics · environment pipeline", "Física del movimiento · flujo de entornos"],
+    ["02 // DESIGN FOCUS", "02 // DISEÑO"], ["Three connected systems.", "Tres sistemas conectados."], ["A / INPUT", "A / ENTRADA"], ["B / RESPONSE", "B / RESPUESTA"], ["C / SPACE", "C / ESPACIO"],
+    ["Alternating paddle strokes", "Paladas alternas"], ["The prototype investigates how left and right paddle inputs can communicate rhythm, direction and forward movement.", "El prototipo estudia cómo las entradas de paleo izquierdo y derecho comunican ritmo, dirección y avance."],
+    ["Torque and drag", "Giro y resistencia"], ["Rigidbody torques and hydrodynamic drag form the core handling questions, connecting input to rotation and momentum.", "Los momentos de torsión y la resistencia hidrodinámica conectan las entradas con la rotación y el impulso."],
+    ["Real-world environment", "Entorno real"], ["A GIS-to-Blender workflow is used to explore how real surroundings can become navigable geometry and colliders.", "Un flujo de SIG a Blender explora cómo convertir entornos reales en geometría navegable y colisiones."],
+    ["KEEP EXPLORING", "SIGUE EXPLORANDO"], ["See the systems case study.", "Consulta el estudio de sistemas."], ["DOKHMA focuses on wave progression, archetype balance and roguelite economy.", "DOKHMA se centra en la progresión de oleadas, el balance de arquetipos y la economía roguelite."], ["Open DOKHMA", "Ver DOKHMA"],
+    ["Systems design", "Diseño de sistemas"], ["Wave balancing", "Balance de oleadas"], ["Roguelite economy", "Economía roguelite"],
+    ["Systems architecture and economy balancing for a tactical 3D wave-survival roguelite built around asymmetric archetypes and altar progression.", "Arquitectura de sistemas y balance económico para un roguelite táctico 3D de supervivencia por oleadas, con arquetipos asimétricos y progresión mediante altares."],
+    ["A wave-survival game shaped by trade-offs.", "Un juego de supervivencia por oleadas basado en decisiones."],
+    ["DOKHMA is a tactical 3D roguelite structured around 12 escalating waves. Its progression combines four asymmetric archetypes, dual-weapon loadouts and sacrificial altar systems.", "DOKHMA es un roguelite táctico 3D de 12 oleadas de dificultad creciente. Su progresión combina cuatro arquetipos asimétricos, dos armas y altares de sacrificio."],
+    ["My work centred on the system relationships that shape a run: balancing archetypes and weapon combinations, and formulating mathematical curves for the altar economy and wave progression.", "Mi trabajo se centró en las relaciones entre sistemas durante una partida, equilibrando arquetipos y combinaciones de armas y formulando curvas matemáticas para la economía de altares y la progresión."],
+    ["Lead Systems Designer", "Responsable de diseño de sistemas"], ["Context", "Contexto"], ["Degree Final Project · UDIT", "Trabajo de fin de grado · UDIT"], ["Completed · 2026", "Completado · 2026"], ["Scope", "Alcance"], ["12 waves · 4 archetypes · dual weapons", "12 oleadas · 4 arquetipos · dos armas"],
+    ["02 // SYSTEMS BREAKDOWN", "02 // ANÁLISIS DE SISTEMAS"], ["Balancing progression and player choice.", "Equilibrando la progresión y las decisiones."], ["A / PROGRESSION", "A / PROGRESIÓN"], ["B / ROSTER", "B / ARQUETIPOS"], ["C / ECONOMY", "C / ECONOMÍA"],
+    ["12 escalating waves", "12 oleadas de dificultad creciente"], ["Progression curves and wave economies were designed and iterated to support a readable increase in challenge over a complete run.", "Diseñé e iteré curvas de progresión y economías de oleadas para conseguir un aumento claro del reto durante una partida."],
+    ["Four asymmetric archetypes", "Cuatro arquetipos asimétricos"], ["Archetype tuning addressed the different strengths of each character while accounting for strict dual-weapon loadouts.", "El ajuste de arquetipos tuvo en cuenta las fortalezas de cada personaje y sus combinaciones de dos armas."],
+    ["Sacrificial altar curves", "Curvas de altares de sacrificio"], ["Mathematical curves framed the altar economy and its place within the wave-by-wave progression structure.", "Las curvas matemáticas definieron la economía de altares y su papel en la progresión por oleadas."],
+    ["03 // ITERATION", "03 // ITERACIÓN"], ["Playtest, measure, adjust.", "Probar, medir y ajustar."],
+    ["Balance work was supported by design documentation, spreadsheets and weapon telemetry. Internal playtests informed successive iterations across the 12-wave structure.", "El balance se apoyó en documentación, hojas de cálculo y telemetría de armas. Las pruebas internas guiaron las iteraciones de las 12 oleadas."],
+    ["DESIGN DELIVERABLES", "ENTREGABLES DE DISEÑO"], ["Balance spreadsheets and mathematical curves", "Hojas de balance y curvas matemáticas"], ["Weapon telemetry and playtest iteration", "Telemetría de armas e iteración de pruebas"], ["Systems documentation for wave progression", "Documentación de sistemas de progresión"],
+    ["See the movement prototype.", "Consulta el prototipo de movimiento."], ["M-30 Flooded explores physical kayak navigation and a GIS-to-collider workflow.", "M-30 Flooded explora la navegación física en kayak y un flujo de SIG a colisiones."], ["Open M-30 Flooded", "Ver M-30 Flooded"],
+    ["← Back to Ignacio’s portfolio", "← Volver al portfolio de Ignacio"], ["M-30 FLOODED // CASE STUDY", "M-30 FLOODED // ESTUDIO DE CASO"], ["DOKHMA // CASE STUDY", "DOKHMA // ESTUDIO DE CASO"],
+    ["PLACEHOLDER ART", "ARTE PROVISIONAL"], ["PLACEHOLDER IMAGE", "IMAGEN PROVISIONAL"], ["PLACEHOLDER", "PROVISIONAL"],
+    ["Playable", "Jugable"], ["PROTOTYPE", "PROTOTIPO"], ["SYSTEMS", "SISTEMAS"],
+    ["Sacrifice · survive · ascend", "Sacrifica · sobrevive · asciende"],
+    ["Urban water · physical navigation", "Agua urbana · navegación física"],
+    ["Kinetic response · rapid prototype", "Respuesta cinética · prototipo rápido"]
+  ];
+
+  const normalize = value => value.replace(/\s+/g, " ").trim();
+  const lookup = new Map();
+  for (const [en, es] of phrases) {
+    // HTML phrases are handled separately to preserve their formatting.
+    if (!en.includes("<")) {
+      lookup.set(normalize(en), { en, es });
+      lookup.set(normalize(es), { en, es });
+    }
+  }
+  const rich = phrases.filter(([en]) => en.includes("<")).map(([first, second]) =>
+    first.startsWith("I connect") ? [first, second] : [second, first]
+  );
+  const richElements = new Map();
+  document.querySelectorAll("main p").forEach(element => {
+    const text = normalize(element.textContent);
+    const pair = rich.find(([en, es]) => {
+      const start = value => normalize(value.replace(/<[^>]*>/g, "")).slice(0, 24);
+      return text.startsWith(start(en)) || text.startsWith(start(es));
+    });
+    if (pair) richElements.set(element, pair);
+  });
+  const nodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest("script, style, [data-language-toggle]") || richElements.has(node.parentElement.closest("p"))) continue;
+    const pair = lookup.get(normalize(node.nodeValue));
+    if (pair) nodes.push({ node, pair, before: node.nodeValue.match(/^\s*/)[0], after: node.nodeValue.match(/\s*$/)[0] });
+  }
+  const attributes = [
+    ["Main navigation", "Navegación principal"],
+    ["Hero image controls", "Controles de imágenes destacadas"],
+    ["Show DOKHMA image", "Mostrar imagen de DOKHMA"],
+    ["Show M-30 Canoe image", "Mostrar imagen de M-30 Canoa"],
+    ["Show systems image", "Mostrar imagen de sistemas"],
+    ["Ignacio Lucena, inicio", "Ignacio Lucena, home"],
+    ["Ignacio Lucena — portfolio home", "Ignacio Lucena — inicio del portfolio"],
+    ["Placeholder screenshot for the M-30 Flooded project; final gameplay capture will replace it", "Captura provisional de M-30 Flooded; se sustituirá por una captura final"],
+    ["Placeholder screenshot for DOKHMA; final game capture will replace it", "Captura provisional de DOKHMA; se sustituirá por una captura final"],
+    ["Imagen placeholder de gameplay para M-30 Flooded", "Placeholder gameplay image for M-30 Flooded"],
+    ["Imagen placeholder de gameplay para DOKHMA", "Placeholder gameplay image for DOKHMA"],
+    ["Imagen placeholder de portada para DOKHMA", "Placeholder cover image for DOKHMA"],
+    ["Imagen placeholder de portada para M-30 Flooded", "Placeholder cover image for M-30 Flooded"],
+    ["Imagen placeholder de portada para Rapid Experiment", "Placeholder cover image for Rapid Experiment"],
+    ["Imagen placeholder de un videojuego; no es la foto de Ignacio", "Placeholder game image; this is not a photo of Ignacio"]
+  ];
+  const translatedAttributes = [];
+  for (const element of document.querySelectorAll("[aria-label], [alt]")) {
+    for (const attr of ["aria-label", "alt"]) {
+      const pair = attributes.find(values => values.includes(element.getAttribute(attr)));
+      if (pair) {
+        // The home link is Spanish in the source markup.
+        const values = pair[0] === "Ignacio Lucena, inicio" ? [pair[1], pair[0]] :
+          pair[0].startsWith("Imagen placeholder") ? [pair[1], pair[0]] : pair;
+        translatedAttributes.push({ element, attr, values });
+      }
+    }
+  }
+  const button = document.querySelector("[data-language-toggle]");
+  const originalTitle = document.title;
+  const readLanguage = () => {
+    try { return localStorage.getItem("portfolio-language") === "es" ? "es" : "en"; }
+    catch { return "en"; }
+  };
+  let language = readLanguage();
+  function render() {
+    const index = language === "es" ? 1 : 0;
+    document.documentElement.lang = language;
+    document.title = language === "en" ? originalTitle : originalTitle
+      .replace("Technical & Systems Game Designer", "Diseñador técnico y de sistemas")
+      .replace("Project Breakdown", "Estudio de caso")
+      .replace("Systems Design Breakdown", "Estudio de sistemas");
+    nodes.forEach(({ node, pair, before, after }) => { node.nodeValue = before + pair[language] + after; });
+    richElements.forEach((pair, element) => { element.innerHTML = pair[index]; });
+    translatedAttributes.forEach(({ element, attr, values }) => element.setAttribute(attr, values[index]));
+    if (button) {
+      button.dataset.language = language;
+      button.setAttribute("aria-label", language === "en" ? "Cambiar a español" : "Switch to English");
+      button.title = language === "en" ? "Español" : "English";
+    }
+  }
+  button?.addEventListener("click", () => {
+    language = language === "en" ? "es" : "en";
+    try { localStorage.setItem("portfolio-language", language); } catch {}
+    render();
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === "portfolio-language") { language = readLanguage(); render(); }
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
